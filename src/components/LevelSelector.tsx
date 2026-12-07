@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { JLPTLevel } from '../types';
-import { allN5Words, allN4Words, allN3Words, allN2Words, allN1Words, n5n4Words, n5n2Words, n5n1Words } from '../data';
+import { allN5Words, allN4Words, allN3Words, allN2Words, allN1Words, n5n3Words, n5n2Words, n5n1Words } from '../data';
 import { getExamScheduleInfo } from '../utils/scheduler';
 import {
   Play,
@@ -28,8 +28,8 @@ interface LevelSelectorProps {
   n3MasteredCount: number;
   n2MasteredCount: number;
   n1MasteredCount?: number;
-  n5n4UnmasteredCount: number;
-  n5n4MasteredCount: number;
+  n5n3UnmasteredCount: number;
+  n5n3MasteredCount: number;
 }
 
 export const LevelSelector: React.FC<LevelSelectorProps> = ({
@@ -44,8 +44,8 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
   n3MasteredCount,
   n2MasteredCount,
   n1MasteredCount = 0,
-  n5n4UnmasteredCount,
-  n5n4MasteredCount
+  n5n3UnmasteredCount,
+  n5n3MasteredCount
 }) => {
   // 自動彈出機制說明通知（點 X 或按鈕關閉後存入 sessionStorage）
   const [showGuideModal, setShowGuideModal] = useState<boolean>(() => {
@@ -57,27 +57,36 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
     setShowGuideModal(false);
   };
 
-  // Focus schedule strictly on N5 + N4 (1,386 words) as requested
+  // 2027 年第 1 回 JLPT N3 備考目標：範圍涵蓋 N5 ~ N3，保留過去所有已學會單字
   const scheduleInfo = getExamScheduleInfo(
-    n5n4Words.length,
-    n5n4UnmasteredCount,
-    n5n4MasteredCount
+    n5n3Words.length,
+    n5n3UnmasteredCount,
+    n5n3MasteredCount
   );
+  const masteredPercent =
+    scheduleInfo.totalWords > 0
+      ? Math.round((scheduleInfo.masteredWords / scheduleInfo.totalWords) * 100)
+      : 0;
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-5 animate-fadeIn relative">
-      {/* EXAM COUNTDOWN & SMART SCHEDULE BANNER (FOCUSED ON N5 + N4) */}
+      {/* EXAM COUNTDOWN & SMART SCHEDULE BANNER (FOCUSED ON N5 ~ N3) */}
       <div className="bg-gradient-to-br from-rose-500 via-rose-600 to-amber-500 rounded-3xl p-6 text-white shadow-xl shadow-rose-500/20 relative overflow-hidden space-y-4">
         {/* Top Badges */}
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold">
-            <Target className="w-3.5 h-3.5" />
-            <span>2026 JLPT 目標 (N5+N4)</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold">
+              <Target className="w-3.5 h-3.5" />
+              <span>2027 JLPT N3 目標 (N5~N3)</span>
+            </div>
+            <span className="px-2.5 py-1 bg-black/15 backdrop-blur-md rounded-full text-[11px] font-semibold text-white/90">
+              2027/07/04 考試
+            </span>
           </div>
 
           <button
             onClick={() => setShowGuideModal(true)}
-            className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md flex items-center justify-center font-bold text-xs text-white transition-all cursor-pointer shadow-xs"
+            className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md flex items-center justify-center font-bold text-xs text-white transition-all cursor-pointer shadow-xs shrink-0"
             title="查看機制說明"
           >
             ?
@@ -91,7 +100,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
             <span className="text-2xl sm:text-3xl font-black text-amber-300">
               {scheduleInfo.daysLeft}
             </span>
-            <span className="text-[10px] text-white/70 block">天</span>
+            <span className="text-[10px] text-white/70 block">天 (衝刺至 6/27)</span>
           </div>
 
           <div className="space-y-0.5">
@@ -111,10 +120,26 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
           </div>
         </div>
 
+        {/* Preserved Mastered Progress Bar (N5 ~ N3) */}
+        <div className="bg-black/15 backdrop-blur-md rounded-2xl px-3.5 py-2.5 space-y-1.5">
+          <div className="flex items-center justify-between text-[11px] font-bold">
+            <span className="text-white/90">已學會單字（保留原 N5・N4 進度）</span>
+            <span className="text-amber-200">
+              {scheduleInfo.masteredWords} / {scheduleInfo.totalWords} 字 ({masteredPercent}%)
+            </span>
+          </div>
+          <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+            <div
+              className="bg-gradient-to-r from-emerald-300 to-amber-200 h-full rounded-full transition-all duration-500"
+              style={{ width: `${masteredPercent}%` }}
+            />
+          </div>
+        </div>
+
         {/* Action Button */}
         <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
           <button
-            onClick={() => onStartStudy('N5_N4', 'scheduled')}
+            onClick={() => onStartStudy('N5_N3', 'scheduled')}
             className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white text-rose-600 font-extrabold rounded-2xl shadow-md hover:bg-rose-50 active:scale-95 transition-all text-sm cursor-pointer"
           >
             <Zap className="w-4 h-4 fill-current" />
@@ -123,7 +148,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
 
           {dueCount > 0 && (
             <button
-              onClick={() => onStartStudy('N5_N4', 'due')}
+              onClick={() => onStartStudy('N5_N3', 'due')}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white font-bold rounded-2xl transition-all text-xs cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -282,17 +307,17 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
         )}
       </div>
 
-      {/* PRIMARY FOCUS: N5 & N4 CARDS */}
+      {/* PRIMARY FOCUS: N5, N4 & N3 CARDS */}
       <div className="space-y-3">
         <div className="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
           <span className="flex items-center gap-1 text-rose-600 dark:text-rose-400">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>JLPT 核心單字 (N5 + N4)</span>
+            <span>JLPT 核心單字 (N5 ~ N3)</span>
           </span>
           <span>單元練習</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* N5 Card */}
           <div
             onClick={() => onStartStudy('N5', 'all')}
@@ -303,7 +328,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
                 N5
               </div>
               <span className="text-[11px] font-bold px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded-full">
-                必考基礎
+                基礎穩固
               </span>
             </div>
 
@@ -317,7 +342,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
             </div>
 
             <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-xs font-medium">
-              <span className="text-slate-500">已掌握 {n5MasteredCount}/{allN5Words.length} 字</span>
+              <span className="text-slate-500">已掌握 {n5MasteredCount}/{allN5Words.length}</span>
               <span className="inline-flex items-center gap-1 text-emerald-600 font-bold group-hover:translate-x-0.5 transition-transform">
                 開始 <Play className="w-3 h-3 fill-current" />
               </span>
@@ -334,7 +359,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
                 N4
               </div>
               <span className="text-[11px] font-bold px-2 py-0.5 bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 rounded-full">
-                進階衝刺
+                基礎鞏固
               </span>
             </div>
 
@@ -348,8 +373,39 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
             </div>
 
             <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-xs font-medium">
-              <span className="text-slate-500">已掌握 {n4MasteredCount}/{allN4Words.length} 字</span>
+              <span className="text-slate-500">已掌握 {n4MasteredCount}/{allN4Words.length}</span>
               <span className="inline-flex items-center gap-1 text-blue-600 font-bold group-hover:translate-x-0.5 transition-transform">
+                開始 <Play className="w-3 h-3 fill-current" />
+              </span>
+            </div>
+          </div>
+
+          {/* N3 Card (Current Main Target) */}
+          <div
+            onClick={() => onStartStudy('N3', 'all')}
+            className="group relative bg-white dark:bg-slate-800/90 border-2 border-purple-300 dark:border-purple-800/80 rounded-2xl p-4 shadow-xs hover:shadow-md hover:border-purple-500 cursor-pointer transition-all active:scale-[0.98]"
+          >
+            <div className="flex items-start justify-between">
+              <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center font-black text-base">
+                N3
+              </div>
+              <span className="text-[11px] font-bold px-2 py-0.5 bg-purple-500 text-white rounded-full">
+                主力衝刺
+              </span>
+            </div>
+
+            <div className="mt-3 space-y-0.5">
+              <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 group-hover:text-purple-600 transition-colors">
+                JLPT N3
+              </h3>
+              <p className="text-xs text-slate-500">
+                中級核心詞彙與閱讀（共 {allN3Words.length} 字）
+              </p>
+            </div>
+
+            <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-xs font-medium">
+              <span className="text-slate-500">已掌握 {n3MasteredCount}/{allN3Words.length}</span>
+              <span className="inline-flex items-center gap-1 text-purple-600 font-bold group-hover:translate-x-0.5 transition-transform">
                 開始 <Play className="w-3 h-3 fill-current" />
               </span>
             </div>
@@ -365,9 +421,9 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          {/* Block 1: N5 ~ N4 (1,386 字) */}
+          {/* Block 1: N5 ~ N3 */}
           <button
-            onClick={() => onStartStudy('N5_N4', 'all')}
+            onClick={() => onStartStudy('N5_N3', 'all')}
             className="flex flex-col justify-between p-3.5 bg-gradient-to-br from-rose-50 to-amber-50 dark:from-rose-950/30 dark:to-amber-950/30 hover:from-rose-100 hover:to-amber-100 border-2 border-rose-300 dark:border-rose-800 rounded-2xl text-left transition-all active:scale-[0.98] cursor-pointer shadow-xs"
           >
             <div>
@@ -378,15 +434,15 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
                 <Play className="w-3.5 h-3.5 text-rose-500 fill-current" />
               </div>
               <div className="font-bold text-sm text-slate-900 dark:text-slate-100 mt-2">
-                N5 ~ N4 隨機
+                N5 ~ N3 隨機
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">
-                共 {n5n4Words.length} 字 • 短期衝刺
+                共 {n5n3Words.length} 字 • 2027 考前衝刺
               </div>
             </div>
           </button>
 
-          {/* Block 2: N5 ~ N2 (5,438 字) */}
+          {/* Block 2: N5 ~ N2 */}
           <button
             onClick={() => onStartStudy('N5_N2', 'all')}
             className="flex flex-col justify-between p-3.5 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30 hover:from-indigo-100 hover:to-purple-100 border border-indigo-200 dark:border-indigo-800 rounded-2xl text-left transition-all active:scale-[0.98] cursor-pointer shadow-xs"
@@ -407,7 +463,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
             </div>
           </button>
 
-          {/* Block 3: N5 ~ N1 (5,516 字) */}
+          {/* Block 3: N5 ~ N1 */}
           <button
             onClick={() => onStartStudy('N5_N1', 'all')}
             className="flex flex-col justify-between p-3.5 bg-gradient-to-br from-purple-50 to-fuchsia-50 dark:from-purple-950/30 dark:to-fuchsia-950/30 hover:from-purple-100 hover:to-fuchsia-100 border border-purple-200 dark:border-purple-800 rounded-2xl text-left transition-all active:scale-[0.98] cursor-pointer shadow-xs"
@@ -430,32 +486,13 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
         </div>
       </div>
 
-      {/* FUTURE ADVANCED LEVELS: N3, N2 & N1 */}
+      {/* FUTURE ADVANCED LEVELS: N2 & N1 */}
       <div className="space-y-2 pt-2 border-t border-slate-200/80 dark:border-slate-800">
         <div className="text-xs font-semibold text-slate-400 px-1">
           中高級進階單字
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          {/* N3 Card */}
-          <div
-            onClick={() => onStartStudy('N3', 'all')}
-            className="p-3.5 bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl cursor-pointer hover:border-purple-400 transition-all flex flex-col justify-between"
-          >
-            <div className="space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="px-2 py-0.5 bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 font-bold text-xs rounded-md">
-                  N3
-                </span>
-                <Play className="w-3.5 h-3.5 text-purple-500" />
-              </div>
-              <div className="font-bold text-sm text-slate-800 dark:text-slate-200">
-                JLPT N3
-              </div>
-              <p className="text-[10px] text-slate-500">共 {allN3Words.length} 字 (掌握 {n3MasteredCount})</p>
-            </div>
-          </div>
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {/* N2 Card */}
           <div
             onClick={() => onStartStudy('N2', 'all')}

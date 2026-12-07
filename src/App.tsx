@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import type { VocabWord, JLPTLevel, AppView, RatingGrade } from './types';
-import { allWords, n5n4Words, n5n2Words, n5n1Words, allN5Words, allN4Words, allN3Words, allN2Words, allN1Words } from './data';
+import { n5n4Words, n5n3Words, n5n2Words, n5n1Words, allN5Words, allN4Words, allN3Words, allN2Words, allN1Words } from './data';
 import {
   getSRSDataForWord,
   updateWordSRS,
@@ -25,7 +25,7 @@ import { Award, Zap, ArrowRight, RefreshCw } from 'lucide-react';
 
 export function App() {
   const [currentView, setCurrentView] = useState<AppView>('study');
-  const [currentLevel, setCurrentLevel] = useState<JLPTLevel>('N5');
+  const [currentLevel, setCurrentLevel] = useState<JLPTLevel>('N5_N3');
   const [studyQueue, setStudyQueue] = useState<VocabWord[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isStudyFinished, setIsStudyFinished] = useState(false);
@@ -56,30 +56,30 @@ export function App() {
     return allN1Words.filter(w => getSRSDataForWord(w.id).state === 'mastered').length;
   }, [refreshKey]);
 
-  // N5 + N4 Mastered Count (Core Exam Focus)
-  const n5n4Mastered = n5Mastered + n4Mastered;
+  // N5 ~ N3 Mastered Count (2027 JLPT N3 Core Exam Focus - preserves all previously mastered N5/N4 words)
+  const n5n3Mastered = n5Mastered + n4Mastered + n3Mastered;
 
-  // N5 + N4 尚未完全記熟的單字總量 (含待複習、學習中、全新單字)
-  const n5n4Unmastered = useMemo(() => {
-    return n5n4Words.filter(w => {
+  // N5 ~ N3 尚未完全記熟的單字總量 (含待複習、學習中、全新單字)
+  const n5n3Unmastered = useMemo(() => {
+    return n5n3Words.filter(w => {
       const srs = getSRSDataForWord(w.id);
       return srs.state !== 'mastered';
     }).length;
   }, [refreshKey]);
 
-  // Due review count (N5 + N4 + total)
+  // Due review count (N5 ~ N3)
   const dueCount = useMemo(() => {
-    return getReviewQueue(allWords).length;
+    return getReviewQueue(n5n3Words).length;
   }, [refreshKey]);
 
-  // Hard words count
+  // Hard words count (N5 ~ N3)
   const hardCount = useMemo(() => {
-    return getHardWords(allWords).length;
+    return getHardWords(n5n3Words).length;
   }, [refreshKey]);
 
-  // Unfamiliar & Favorited Words count (for N5+N4)
+  // Unfamiliar & Favorited Words count (for N5 ~ N3)
   const unfamiliarWords = useMemo(() => {
-    return getUnfamiliarWords(n5n4Words);
+    return getUnfamiliarWords(n5n3Words);
   }, [refreshKey]);
 
   // Start study session (全面隨機打亂順序，避免同字首聚集；待複習分段分批 15 字)
@@ -91,6 +91,8 @@ export function App() {
     const basePool =
       level === 'N5_N4'
         ? n5n4Words
+        : level === 'N5_N3'
+        ? n5n3Words
         : level === 'N5_N2'
         ? n5n2Words
         : level === 'N5_N1' || level === 'ALL'
@@ -195,7 +197,7 @@ export function App() {
 
   // Switch to review tab
   const handleGoToReview = () => {
-    handleStartStudy('N5_N4', 'due');
+    handleStartStudy('N5_N3', 'due');
   };
 
   return (
@@ -230,7 +232,7 @@ export function App() {
                 onStartStudy={handleStartStudy}
                 onGoToReading={() => setCurrentView('reading')}
                 onGoToPhrases={() => setCurrentView('phrases')}
-                onStartUnfamiliarStudy={() => handleStartStudy('N5_N4', 'unfamiliar')}
+                onStartUnfamiliarStudy={() => handleStartStudy('N5_N3', 'unfamiliar')}
                 dueCount={dueCount}
                 hardCount={hardCount}
                 unfamiliarCount={unfamiliarWords.length}
@@ -239,8 +241,8 @@ export function App() {
                 n3MasteredCount={n3Mastered}
                 n2MasteredCount={n2Mastered}
                 n1MasteredCount={n1Mastered}
-                n5n4UnmasteredCount={n5n4Unmastered}
-                n5n4MasteredCount={n5n4Mastered}
+                n5n3UnmasteredCount={n5n3Unmastered}
+                n5n3MasteredCount={n5n3Mastered}
               />
             ) : isStudyFinished ? (
               /* Session Completed Celebration Screen with Continue Next Batch Option */
@@ -269,13 +271,13 @@ export function App() {
                         🎉 今日所有待複習單字已全部清空完成！
                       </div>
                     )
-                  ) : n5n4Unmastered > 0 ? (
+                  ) : n5n3Unmastered > 0 ? (
                     <div className="inline-block px-3 py-1.5 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold text-xs rounded-xl">
-                      N5+N4 剩餘 {n5n4Unmastered} 個未熟單字待精熟
+                      N5~N3 剩餘 {n5n3Unmastered} 個未熟單字待精熟（已學會 {n5n3Mastered} 字）
                     </div>
                   ) : (
                     <div className="inline-block px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-xs rounded-xl">
-                      N5+N4 全部單字皆已達成精熟！
+                      N5~N3 全部單字皆已達成精熟！
                     </div>
                   )}
                 </div>
@@ -293,11 +295,11 @@ export function App() {
                     </button>
                   ) : (
                     <button
-                      onClick={() => handleStartStudy('N5_N4', 'scheduled')}
+                      onClick={() => handleStartStudy('N5_N3', 'scheduled')}
                       className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white font-extrabold rounded-2xl shadow-lg shadow-rose-500/20 text-base active:scale-95 transition-all cursor-pointer"
                     >
                       <Zap className="w-5 h-5 fill-current" />
-                      <span>🔥 繼續背下一組單字 ({calculateDynamicBatchSize(n5n4Unmastered)} 字)</span>
+                      <span>🔥 繼續背下一組單字 ({calculateDynamicBatchSize(n5n3Unmastered)} 字)</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   )}
@@ -399,7 +401,7 @@ export function App() {
             stats={stats}
             onRefresh={() => setRefreshKey(k => k + 1)}
             onStartHardWords={() => {
-              handleStartStudy('N5_N4', 'hard');
+              handleStartStudy('N5_N3', 'hard');
               setCurrentView('study');
             }}
           />

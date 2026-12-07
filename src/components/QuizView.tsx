@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import type { VocabWord, JLPTLevel } from '../types';
-import { n5n4Words, n5n2Words, n5n1Words, allN5Words, allN4Words, allN3Words, allN2Words, allN1Words } from '../data';
+import { n5n4Words, n5n3Words, n5n2Words, n5n1Words, allN5Words, allN4Words, allN3Words, allN2Words, allN1Words } from '../data';
 import { allGrammarQuizData } from '../data/quizGrammarData';
 import { updateWordSRS } from '../utils/srsEngine';
 import { speakJapanese } from '../utils/speech';
@@ -56,7 +56,7 @@ interface BaseQuestion {
 export const QuizView: React.FC<QuizViewProps> = ({ currentLevel, onRefreshStats }) => {
   // Main mode: 'interactive' (多感官互動速刷) vs 'exam' (日檢全真筆試模擬考)
   const [mainMode, setMainMode] = useState<MainQuizMode>('interactive');
-  const [selectedQuizLevel, setSelectedQuizLevel] = useState<JLPTLevel>(currentLevel === 'ALL' ? 'N5_N4' : currentLevel);
+  const [selectedQuizLevel, setSelectedQuizLevel] = useState<JLPTLevel>(currentLevel === 'ALL' ? 'N5_N3' : currentLevel);
   const [selectedCategory, setSelectedCategory] = useState<QuizCategoryType>('all');
   const [questionCount, setQuestionCount] = useState<number>(15);
   const [isTimedMode, setIsTimedMode] = useState(false);
@@ -78,6 +78,7 @@ export const QuizView: React.FC<QuizViewProps> = ({ currentLevel, onRefreshStats
   // Filter pool based on selected quiz level
   const wordPool = useMemo(() => {
     if (selectedQuizLevel === 'N5_N4') return n5n4Words;
+    if (selectedQuizLevel === 'N5_N3') return n5n3Words;
     if (selectedQuizLevel === 'N5_N2') return n5n2Words;
     if (selectedQuizLevel === 'N5_N1' || selectedQuizLevel === 'ALL') return n5n1Words;
     if (selectedQuizLevel === 'N5') return allN5Words;
@@ -85,13 +86,16 @@ export const QuizView: React.FC<QuizViewProps> = ({ currentLevel, onRefreshStats
     if (selectedQuizLevel === 'N3') return allN3Words;
     if (selectedQuizLevel === 'N2') return allN2Words;
     if (selectedQuizLevel === 'N1') return allN1Words;
-    return n5n4Words;
+    return n5n3Words;
   }, [selectedQuizLevel]);
 
   // Filter grammar pool based on level
   const grammarPool = useMemo(() => {
     if (selectedQuizLevel === 'N5_N4') {
       return allGrammarQuizData.filter(g => g.level === 'N5' || g.level === 'N4');
+    }
+    if (selectedQuizLevel === 'N5_N3') {
+      return allGrammarQuizData.filter(g => ['N5', 'N4', 'N3'].includes(g.level));
     }
     if (selectedQuizLevel === 'N5_N2') {
       return allGrammarQuizData.filter(g => ['N5', 'N4', 'N3', 'N2'].includes(g.level));
@@ -550,7 +554,8 @@ export const QuizView: React.FC<QuizViewProps> = ({ currentLevel, onRefreshStats
 
           <div className="flex flex-wrap gap-1.5 text-xs">
             {[
-              { id: 'N5_N4', label: '🎯 N5~N4 主力衝刺' },
+              { id: 'N5_N3', label: '🎯 N5~N3 主力衝刺' },
+              { id: 'N5_N4', label: '📘 N5~N4 基礎複習' },
               { id: 'N5_N2', label: '🚀 N5~N2 綜合' },
               { id: 'N5_N1', label: '👑 N5~N1 大滿貫' },
               { id: 'N5', label: 'N5' },

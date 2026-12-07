@@ -21,8 +21,11 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
   // Filter words (with custom user overrides applied)
   const filteredWords = useMemo(() => {
     return allWords.map(w => getAppliedWord(w)).filter(word => {
-      // Level filter
-      if (selectedLevel !== 'ALL' && word.level !== selectedLevel) return false;
+      // Level filter (支援單級別與 N5~N3 等範圍篩選)
+      if (selectedLevel === 'N5_N4' && !['N5', 'N4'].includes(word.level)) return false;
+      else if (selectedLevel === 'N5_N3' && !['N5', 'N4', 'N3'].includes(word.level)) return false;
+      else if (selectedLevel === 'N5_N2' && !['N5', 'N4', 'N3', 'N2'].includes(word.level)) return false;
+      else if (selectedLevel !== 'ALL' && selectedLevel !== 'N5_N1' && !['N5_N4', 'N5_N3', 'N5_N2'].includes(selectedLevel) && word.level !== selectedLevel) return false;
 
       // POS filter
       if (selectedPOS !== 'ALL' && word.partOfSpeech !== selectedPOS) return false;
@@ -89,8 +92,8 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
         {/* Filter Pills */}
         <div className="flex flex-wrap gap-2 text-xs">
           {/* Level Filter */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-            {(['ALL', 'N5', 'N4', 'N3', 'N2', 'N1'] as JLPTLevel[]).map(lvl => (
+          <div className="flex flex-wrap items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            {(['N5_N3', 'ALL', 'N5', 'N4', 'N3', 'N2', 'N1'] as JLPTLevel[]).map(lvl => (
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
@@ -100,7 +103,7 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
                     : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
-                {lvl === 'ALL' ? '全部' : lvl}
+                {lvl === 'ALL' ? '全部' : lvl === 'N5_N3' ? 'N5~N3' : lvl}
               </button>
             ))}
           </div>

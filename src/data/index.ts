@@ -50,8 +50,9 @@ export const allN1Words: VocabWord[] = [
   ...n1Phrases
 ];
 
-// 綜合練習分組 (按使用者需求分為 3 塊)
+// 綜合練習分組
 export const n5n4Words: VocabWord[] = [...allN5Words, ...allN4Words];
+export const n5n3Words: VocabWord[] = [...allN5Words, ...allN4Words, ...allN3Words];
 export const n5n2Words: VocabWord[] = [...allN5Words, ...allN4Words, ...allN3Words, ...allN2Words];
 export const n5n1Words: VocabWord[] = [...allN5Words, ...allN4Words, ...allN3Words, ...allN2Words, ...allN1Words];
 

@@ -1,4 +1,4 @@
-export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | 'N5_N4' | 'N5_N2' | 'N5_N1' | 'ALL';
+export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | 'N5_N4' | 'N5_N3' | 'N5_N2' | 'N5_N1' | 'ALL';
 
 export type PartOfSpeech =
   | '動詞'
