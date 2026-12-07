@@ -44,17 +44,6 @@
     "exampleMeaning": "在電車裡錢包被偷走了。"
   },
   {
-    "id": "n4_0005",
-    "word": "大抵",
-    "reading": "たいてい",
-    "romaji": "taitei",
-    "partOfSpeech": "名詞",
-    "meaning": "大概、大體上、基本上",
-    "level": "N4",
-    "example": "休日は大抵家で本を読みます。",
-    "exampleMeaning": "放假時基本上都在家讀書。"
-  },
-  {
     "id": "n4_0006",
     "word": "とうとう",
     "reading": "とうとう",
@@ -264,17 +253,6 @@
     "exampleMeaning": "不小心把弟弟很珍惜的玩具弄壞了。"
   },
   {
-    "id": "n4_0027",
-    "word": "怒る",
-    "reading": "おこる",
-    "romaji": "okoru",
-    "partOfSpeech": "動詞",
-    "meaning": "生氣、發怒",
-    "level": "N4",
-    "example": "先生が怒っています。",
-    "exampleMeaning": "老師在生氣。"
-  },
-  {
     "id": "n4_0028",
     "word": "床屋",
     "reading": "とこや",
@@ -295,17 +273,6 @@
     "level": "N4",
     "example": "兄は趣味で古いオートバイを修理している。",
     "exampleMeaning": "哥哥因為興趣在修理舊摩托車。"
-  },
-  {
-    "id": "n4_0030",
-    "word": "運動",
-    "reading": "うんどうする",
-    "romaji": "undousuru",
-    "partOfSpeech": "名詞",
-    "meaning": "運動、鍛鍊",
-    "level": "N4",
-    "example": "最近運動不足気味だから、今週末からジムに通うことにした。",
-    "exampleMeaning": "最近有點缺乏運動，所以決定這週末開始去健身房。"
   },
   {
     "id": "n4_0031",
@@ -341,28 +308,6 @@
     "exampleMeaning": "請在信封正面寫上名字。"
   },
   {
-    "id": "n4_0034",
-    "word": "大学生",
-    "reading": "だいがくせい",
-    "romaji": "daigakusei",
-    "partOfSpeech": "名詞",
-    "meaning": "大學生",
-    "level": "N4",
-    "example": "姉は大学生です。",
-    "exampleMeaning": "我姊姊是大學生。"
-  },
-  {
-    "id": "n4_0035",
-    "word": "運転手",
-    "reading": "うんてんしゅ",
-    "romaji": "untenshu",
-    "partOfSpeech": "名詞",
-    "meaning": "司機、駕駛員",
-    "level": "N4",
-    "example": "バスの運転手さんに感謝します。",
-    "exampleMeaning": "感謝公車司機。"
-  },
-  {
     "id": "n4_0036",
     "word": "予習",
     "reading": "よしゅう",
@@ -372,17 +317,6 @@
     "level": "N4",
     "example": "授業について行けるように毎晩予習をしている。",
     "exampleMeaning": "為了跟上課程進度，每晚都會預習功課。"
-  },
-  {
-    "id": "n4_0037",
-    "word": "心配",
-    "reading": "しんぱいする",
-    "romaji": "shinpaisuru",
-    "partOfSpeech": "名詞",
-    "meaning": "擔憂、擔心",
-    "level": "N4",
-    "example": "何も心配しないでください。",
-    "exampleMeaning": "請不要擔心任何事情。"
   },
   {
     "id": "n4_0038",
@@ -682,17 +616,6 @@
     "exampleMeaning": "聽說父母的夢想是蓋一棟附帶院子的房子。"
   },
   {
-    "id": "n4_0065",
-    "word": "複雑",
-    "reading": "ふくざつ",
-    "romaji": "fukuzatsu",
-    "partOfSpeech": "な形容詞",
-    "meaning": "複雜的",
-    "level": "N4",
-    "example": "駅の構造が複雑で迷いました。",
-    "exampleMeaning": "車站結構太複雜我迷路了。"
-  },
-  {
     "id": "n4_0067",
     "word": "いらっしゃる",
     "reading": "いらっしゃる",
@@ -713,17 +636,6 @@
     "level": "N4",
     "example": "寒い夜は厚い布団を敷いて寝ている。",
     "exampleMeaning": "寒冷的夜晚會鋪上厚被褥睡覺。"
-  },
-  {
-    "id": "n4_0069",
-    "word": "大事",
-    "reading": "だいじ",
-    "romaji": "daiji",
-    "partOfSpeech": "名詞",
-    "meaning": "重要的、要緊的",
-    "level": "N4",
-    "example": "健康はとても大事です。",
-    "exampleMeaning": "健康是非常要緊的事。"
   },
   {
     "id": "n4_0070",
@@ -768,17 +680,6 @@
     "level": "N4",
     "example": "横断歩道を渡る時は車に注意してください。",
     "exampleMeaning": "過斑馬線時請注意來車。"
-  },
-  {
-    "id": "n4_0074",
-    "word": "台風",
-    "reading": "たいふう",
-    "romaji": "taifuu",
-    "partOfSpeech": "名詞",
-    "meaning": "颱風",
-    "level": "N4",
-    "example": "台風が近づいています。",
-    "exampleMeaning": "颱風正在接近。"
   },
   {
     "id": "n4_0075",
@@ -968,17 +869,6 @@
     "exampleMeaning": "聽說這個城鎮的人口比去年稍微增加了一些。"
   },
   {
-    "id": "n4_0092",
-    "word": "月",
-    "reading": "つき",
-    "romaji": "tsuki",
-    "partOfSpeech": "名詞",
-    "meaning": "月亮",
-    "level": "N4",
-    "example": "今夜は雲一つなくて、月がすごくきれいに見えますね。",
-    "exampleMeaning": "今晚萬里無雲，月亮看起來非常漂亮呢。"
-  },
-  {
     "id": "n4_0093",
     "word": "絹",
     "reading": "きぬ",
@@ -1056,17 +946,6 @@
     "exampleMeaning": "雖然很忙，但我會盡量早點回家。"
   },
   {
-    "id": "n4_0100",
-    "word": "悲しい",
-    "reading": "かなしい",
-    "romaji": "kanashii",
-    "partOfSpeech": "い形容詞",
-    "meaning": "悲傷的、難過的",
-    "level": "N4",
-    "example": "悲しい映画を見て泣きました。",
-    "exampleMeaning": "看悲傷的電影看哭了。"
-  },
-  {
     "id": "n4_0101",
     "word": "中学校",
     "reading": "ちゅうがっこう",
@@ -1120,17 +999,6 @@
     "level": "N4",
     "example": "学費を稼ぐために週末はコンビニでアルバイトをしている。",
     "exampleMeaning": "為了賺學費，週末在便利商店打工。"
-  },
-  {
-    "id": "n4_0106",
-    "word": "起こす",
-    "reading": "おこす",
-    "romaji": "okosu",
-    "partOfSpeech": "動詞",
-    "meaning": "叫醒、引起（他動詞）",
-    "level": "N4",
-    "example": "毎朝母が私を起こしてくれます。",
-    "exampleMeaning": "每天早晨媽媽把我叫醒。"
   },
   {
     "id": "n4_0107",
@@ -1197,17 +1065,6 @@
     "level": "N4",
     "example": "最近面白い小説を見つけて、夜遅くまで読んでしまった。",
     "exampleMeaning": "最近發現了一本有趣的小說，不知不覺讀到了深夜。"
-  },
-  {
-    "id": "n4_0114",
-    "word": "それに",
-    "reading": "それに",
-    "romaji": "soreni",
-    "partOfSpeech": "名詞",
-    "meaning": "而且、再加上",
-    "level": "N4",
-    "example": "このカフェはコーヒーが美味しいし、それに静かで落ち着く。",
-    "exampleMeaning": "這家咖啡廳的咖啡好喝，而且環境安靜令人放鬆。"
   },
   {
     "id": "n4_0115",
@@ -1331,17 +1188,6 @@
     "exampleMeaning": "我在東京郊區租了一棟附帶庭院的兩層樓獨棟住宅。"
   },
   {
-    "id": "n4_0126",
-    "word": "社長",
-    "reading": "しゃちょう",
-    "romaji": "shachou",
-    "partOfSpeech": "名詞",
-    "meaning": "公司社長、總經理",
-    "level": "N4",
-    "example": "うちの社長は社員の意見をしっかり聞いてくれる人です。",
-    "exampleMeaning": "我們社長是個會認真傾聽員工意見的人。"
-  },
-  {
     "id": "n4_0128",
     "word": "捕まえる",
     "reading": "つかまえる",
@@ -1408,17 +1254,6 @@
     "exampleMeaning": "貓咪嚇了一跳逃跑了。"
   },
   {
-    "id": "n4_0134",
-    "word": "だから",
-    "reading": "だから",
-    "romaji": "dakara",
-    "partOfSpeech": "連接詞",
-    "meaning": "所以、因此",
-    "level": "N4",
-    "example": "明日は朝から大事な面接がある。だから、今夜は早く寝よう。",
-    "exampleMeaning": "明天一大早有重要的面試。所以，今晚早點睡吧。"
-  },
-  {
     "id": "n4_0135",
     "word": "残念",
     "reading": "ざんねん",
@@ -1461,28 +1296,6 @@
     "level": "N4",
     "example": "大学で日本の地理について学んでいる。",
     "exampleMeaning": "在大學學習有關日本的地理。"
-  },
-  {
-    "id": "n4_0139",
-    "word": "さっき",
-    "reading": "さっき",
-    "romaji": "sakki",
-    "partOfSpeech": "名詞",
-    "meaning": "稍微、一點點",
-    "level": "N4",
-    "example": "鍵をどこに置いたっけ？ さっきまで手に持っていたのに。",
-    "exampleMeaning": "鑰匙放哪去了？明明剛才還拿在手上的說。"
-  },
-  {
-    "id": "n4_0140",
-    "word": "怖い",
-    "reading": "こわい",
-    "romaji": "kowai",
-    "partOfSpeech": "い形容詞",
-    "meaning": "可怕的、害怕的",
-    "level": "N4",
-    "example": "お化け屋敷は怖いです。",
-    "exampleMeaning": "鬼屋很可怕。"
   },
   {
     "id": "n4_0141",
@@ -1571,17 +1384,6 @@
     "level": "N4",
     "example": "クリスマスが近づいたので部屋に綺麗な花を飾った。",
     "exampleMeaning": "聖誕節快到了，所以在房間裡擺放了漂亮的花裝飾。"
-  },
-  {
-    "id": "n4_0151",
-    "word": "恥ずかしい",
-    "reading": "はずかしい",
-    "romaji": "hazukashii",
-    "partOfSpeech": "い形容詞",
-    "meaning": "害羞的、不好意思的",
-    "level": "N4",
-    "example": "みんなの前で話すのは恥ずかしいです。",
-    "exampleMeaning": "在大家面前講話很害羞。"
   },
   {
     "id": "n4_0152",
@@ -1716,17 +1518,6 @@
     "exampleMeaning": "請不要說那種話。"
   },
   {
-    "id": "n4_0164",
-    "word": "星",
-    "reading": "ほし",
-    "romaji": "hoshi",
-    "partOfSpeech": "名詞",
-    "meaning": "星星、星辰",
-    "level": "N4",
-    "example": "夜空に綺麗な星が見えます。",
-    "exampleMeaning": "夜空中能看見美麗的星星。"
-  },
-  {
     "id": "n4_0165",
     "word": "場合",
     "reading": "ばあい",
@@ -1791,17 +1582,6 @@
     "level": "N4",
     "example": "大切にしていた写真がいつの間にか無くなってしまった。",
     "exampleMeaning": "珍藏的照片不知何時不見了。"
-  },
-  {
-    "id": "n4_0172",
-    "word": "世界",
-    "reading": "せかい",
-    "romaji": "sekai",
-    "partOfSpeech": "名詞",
-    "meaning": "世界",
-    "level": "N4",
-    "example": "いつかバックパック一つで世界を旅してみたいという夢がある。",
-    "exampleMeaning": "我有一個夢想，就是有一天能背著一個背包去世界各地旅行。"
   },
   {
     "id": "n4_0173",
@@ -2046,17 +1826,6 @@
     "exampleMeaning": "週末有很多客人來店裡，總是很忙碌。"
   },
   {
-    "id": "n4_0196",
-    "word": "昔",
-    "reading": "むかし",
-    "romaji": "mukashi",
-    "partOfSpeech": "名詞",
-    "meaning": "舊的、古老",
-    "level": "N4",
-    "example": "昔のアルバムを見返していたら、懐かしい思い出がよみがえってきた。",
-    "exampleMeaning": "翻閱著舊相簿時，懷念的記憶全都湧上心頭了。"
-  },
-  {
     "id": "n4_0197",
     "word": "美しい",
     "reading": "うつくしい",
@@ -2211,17 +1980,6 @@
     "exampleMeaning": "想向幫助過我的人道謝。"
   },
   {
-    "id": "n4_0211",
-    "word": "親切",
-    "reading": "しんせつ",
-    "romaji": "shinsetsu",
-    "partOfSpeech": "な形容詞",
-    "meaning": "親切的、熱心的",
-    "level": "N4",
-    "example": "初めての海外旅行で不安だった時、ホテルのスタッフがとても親切にしてくれた。",
-    "exampleMeaning": "第一次出國旅行感到不安時，飯店的工作人員非常親切地協助我。"
-  },
-  {
     "id": "n4_0212",
     "word": "知らせる",
     "reading": "しらせる",
@@ -2231,17 +1989,6 @@
     "level": "N4",
     "example": "結果が分かったらすぐに知らせます。",
     "exampleMeaning": "結果出來後會立刻通知你。"
-  },
-  {
-    "id": "n4_0213",
-    "word": "歯医者",
-    "reading": "はいしゃ",
-    "romaji": "haisha",
-    "partOfSpeech": "名詞",
-    "meaning": "牙醫",
-    "level": "N4",
-    "example": "半年前から気になっていた虫歯を治療するために、予約して歯医者に行った。",
-    "exampleMeaning": "為了治療半年前就隱隱作痛的蛀牙，我預約去了牙醫診所。"
   },
   {
     "id": "n4_0214",
@@ -2275,17 +2022,6 @@
     "level": "N4",
     "example": "誕生日に友達から素敵なプレゼントをもらった。",
     "exampleMeaning": "在生日時收到了朋友送的精美禮物。"
-  },
-  {
-    "id": "n4_0217",
-    "word": "泣く",
-    "reading": "なく",
-    "romaji": "naku",
-    "partOfSpeech": "動詞",
-    "meaning": "哭",
-    "level": "N4",
-    "example": "彼女は映画の悲しい結末を見て、思わず泣いてしまった。",
-    "exampleMeaning": "她看到電影令人傷心的結局，忍不住哭了出來。"
   },
   {
     "id": "n4_0218",
@@ -2387,17 +2123,6 @@
     "exampleMeaning": "昨天在家附近的十字路口差點遇到了事故。"
   },
   {
-    "id": "n4_0227",
-    "word": "変",
-    "reading": "へん",
-    "romaji": "hen",
-    "partOfSpeech": "名詞",
-    "meaning": "奇怪的",
-    "level": "N4",
-    "example": "この肉、なんだか変な匂いがするから食べるのをやめよう。",
-    "exampleMeaning": "這塊肉總覺得有股奇怪的味道，還是別吃了吧。"
-  },
-  {
     "id": "n4_0228",
     "word": "辞典",
     "reading": "じてん",
@@ -2464,17 +2189,6 @@
     "exampleMeaning": "請專業人士調查了車子故障的原因。"
   },
   {
-    "id": "n4_0234",
-    "word": "驚く",
-    "reading": "おどろく",
-    "romaji": "odoroku",
-    "partOfSpeech": "動詞",
-    "meaning": "驚訝",
-    "level": "N4",
-    "example": "夜道で突然後ろから声をかけられて、思わず驚いた。",
-    "exampleMeaning": "走夜路時突然被後面的人叫住，嚇了我一大跳。"
-  },
-  {
     "id": "n4_0235",
     "word": "いただく",
     "reading": "いただく",
@@ -2506,17 +2220,6 @@
     "level": "N4",
     "example": "テストの答え合わせをしていたら、凡ミスを見つけて落ち込んだ。",
     "exampleMeaning": "對完考試答案後，發現自己犯了粗心的錯誤而感到沮喪。"
-  },
-  {
-    "id": "n4_0239",
-    "word": "もちろん",
-    "reading": "もちろん",
-    "romaji": "mochiron",
-    "partOfSpeech": "名詞",
-    "meaning": "當然",
-    "level": "N4",
-    "example": "「明日、手伝ってくれる？」「もちろんいいよ！」",
-    "exampleMeaning": "「明天可以幫我忙嗎？」「當然沒問題啊！」"
   },
   {
     "id": "n4_0240",
@@ -2561,17 +2264,6 @@
     "level": "N4",
     "example": "最近この町に住む外国人が随分増えた。",
     "exampleMeaning": "最近居住在這個城鎮的外國人大幅增加了。"
-  },
-  {
-    "id": "n4_0245",
-    "word": "または",
-    "reading": "または",
-    "romaji": "mataha",
-    "partOfSpeech": "名詞",
-    "meaning": "或者",
-    "level": "N4",
-    "example": "お支払いは現金、またはクレジットカードでお願いいたします。",
-    "exampleMeaning": "付款方式請選擇現金或信用卡。"
   },
   {
     "id": "n4_0246",
@@ -2937,17 +2629,6 @@
     "exampleMeaning": "她大學畢業後成為了電視台的主播。"
   },
   {
-    "id": "n4_0280",
-    "word": "お土産",
-    "reading": "おみやげ",
-    "romaji": "omiyage",
-    "partOfSpeech": "名詞",
-    "meaning": "紀念品",
-    "level": "N4",
-    "example": "京都に行ったので、友達に抹茶のお土産を買ってきた。",
-    "exampleMeaning": "因為去了京都，所以買了抹茶伴手禮給朋友。"
-  },
-  {
     "id": "n4_0281",
     "word": "消しゴム",
     "reading": "けしゴム",
@@ -2979,17 +2660,6 @@
     "level": "N4",
     "example": "夕方家族みんなで海岸を散歩するのが好きだ。",
     "exampleMeaning": "傍晚時我喜歡和全家人一起在海邊散步。"
-  },
-  {
-    "id": "n4_0284",
-    "word": "寂しい",
-    "reading": "さびしい",
-    "romaji": "sabishii",
-    "partOfSpeech": "い形容詞",
-    "meaning": "寂寞的、孤單",
-    "level": "N4",
-    "example": "このデザインはとても寂しいと思います。",
-    "exampleMeaning": "我覺得這個設計非常寂寞的。"
   },
   {
     "id": "n4_0286",
@@ -3234,28 +2904,6 @@
     "exampleMeaning": "老師看過這本書了嗎？"
   },
   {
-    "id": "n4_0310",
-    "word": "店員",
-    "reading": "てんいん",
-    "romaji": "tenin",
-    "partOfSpeech": "名詞",
-    "meaning": "職員",
-    "level": "N4",
-    "example": "あの洋服店の店員さんは、コーディネートのアドバイスがとても上手だ。",
-    "exampleMeaning": "那間服飾店的店員，給穿搭建議的功力非常厲害。"
-  },
-  {
-    "id": "n4_0311",
-    "word": "泊まる",
-    "reading": "とまる",
-    "romaji": "tomaru",
-    "partOfSpeech": "動詞",
-    "meaning": "夜晚",
-    "level": "N4",
-    "example": "終電を逃してしまったので、今夜は駅前のビジネスホテルに泊まります。",
-    "exampleMeaning": "錯過末班車了，所以今晚要住在車站前的商務旅館。"
-  },
-  {
     "id": "n4_0312",
     "word": "よろしい",
     "reading": "よろしい",
@@ -3300,17 +2948,6 @@
     "exampleMeaning": "交出去之前，再來檢查確認一次報告吧。"
   },
   {
-    "id": "n4_0316",
-    "word": "会話",
-    "reading": "かいわ",
-    "romaji": "kaiwa",
-    "partOfSpeech": "名詞",
-    "meaning": "對話",
-    "level": "N4",
-    "example": "もっとスムーズに日本語で会話ができるようになりたい。",
-    "exampleMeaning": "希望能用日語更流利地進行對話。"
-  },
-  {
     "id": "n4_0317",
     "word": "空気",
     "reading": "くうき",
@@ -3342,17 +2979,6 @@
     "level": "N4",
     "example": "昔はワープロを使って書類を作っていたけれど、今はすっかりパソコンだね。",
     "exampleMeaning": "以前是用文書處理器製作文件，現在完全都是電腦了呢。"
-  },
-  {
-    "id": "n4_0320",
-    "word": "喜ぶ",
-    "reading": "よろこぶ",
-    "romaji": "yorokobu",
-    "partOfSpeech": "動詞",
-    "meaning": "要開心",
-    "level": "N4",
-    "example": "彼女の誕生日プレゼントにこのバッグを渡したら、すごく喜んでくれた。",
-    "exampleMeaning": "把這個包包當作生日禮物送給她，她非常開心。"
   },
   {
     "id": "n4_0321",
@@ -3905,17 +3531,6 @@
     "exampleMeaning": "預計下下週五大家再聚在一起。"
   },
   {
-    "id": "n4_0374",
-    "word": "夢",
-    "reading": "ゆめ",
-    "romaji": "yume",
-    "partOfSpeech": "名詞",
-    "meaning": "夢想、理想",
-    "level": "N4",
-    "example": "いつか自分のカフェを開くという夢を叶えるために、毎日資金を貯めている。",
-    "exampleMeaning": "為了實現未來擁有一間自己咖啡廳的夢想，我每天都在存錢。"
-  },
-  {
     "id": "n4_0375",
     "word": "喉",
     "reading": "のど",
@@ -3925,17 +3540,6 @@
     "level": "N4",
     "example": "風邪をひいてから喉が痛くて食べ物が飲み込みにくい。",
     "exampleMeaning": "感冒之後喉嚨很痛，吃東西很難吞嚥。"
-  },
-  {
-    "id": "n4_0376",
-    "word": "最近",
-    "reading": "さいきん",
-    "romaji": "saikin",
-    "partOfSpeech": "名詞",
-    "meaning": "最近、近來",
-    "level": "N4",
-    "example": "最近は仕事が忙しくて、なかなかゆっくり本を読む時間がありません。",
-    "exampleMeaning": "最近工作很忙，很難有時間悠閒地看書。"
   },
   {
     "id": "n4_0377",
@@ -4213,17 +3817,6 @@
     "exampleMeaning": "等下一間會議室空出來，我們就馬上移動過去吧。"
   },
   {
-    "id": "n4_0402",
-    "word": "計画",
-    "reading": "けいかくする",
-    "romaji": "keikakusuru",
-    "partOfSpeech": "名詞",
-    "meaning": "計畫、預定",
-    "level": "N4",
-    "example": "来年の夏休みに海外旅行へ行く計画を立てている。",
-    "exampleMeaning": "我正在計畫明年暑假去海外旅行。"
-  },
-  {
     "id": "n4_0403",
     "word": "通り",
     "reading": "とおり",
@@ -4499,17 +4092,6 @@
     "exampleMeaning": "因為颱風庭院裡的樹木折斷了。"
   },
   {
-    "id": "n4_0428",
-    "word": "正しい",
-    "reading": "ただしい",
-    "romaji": "tadashii",
-    "partOfSpeech": "い形容詞",
-    "meaning": "正確的",
-    "level": "N4",
-    "example": "辞書で調べたら、私の書いた漢字が正しいことがわかった。",
-    "exampleMeaning": "查了字典後，發現我寫的漢字是正確的。"
-  },
-  {
     "id": "n4_0429",
     "word": "輸入",
     "reading": "ゆにゅう",
@@ -4752,17 +4334,6 @@
     "exampleMeaning": "正在施工很危險，請不要走這條路。"
   },
   {
-    "id": "n4_0452",
-    "word": "髪",
-    "reading": "かみ",
-    "romaji": "kami",
-    "partOfSpeech": "名詞",
-    "meaning": "頭髮",
-    "level": "N4",
-    "example": "少し髪が伸びてきたので、今週末に切りに行こうと思います。",
-    "exampleMeaning": "頭髮有點長長了，我想這週末去剪頭髮。"
-  },
-  {
     "id": "n4_0453",
     "word": "天気予報",
     "reading": "てんきよほう",
@@ -4838,28 +4409,6 @@
     "level": "N4",
     "example": "もう遅いのでそろそろ帰った方がいいと思う。",
     "exampleMeaning": "時間已經晚了，我覺得差不多該回家了。"
-  },
-  {
-    "id": "n4_0461",
-    "word": "送る",
-    "reading": "おくる",
-    "romaji": "okuru",
-    "partOfSpeech": "動詞",
-    "meaning": "傳送",
-    "level": "N4",
-    "example": "実家の両親に、時々地元の特産品を送っています。",
-    "exampleMeaning": "我經常寄家鄉的特產給老家的父母。"
-  },
-  {
-    "id": "n4_0462",
-    "word": "あげる",
-    "reading": "あげる",
-    "romaji": "ageru",
-    "partOfSpeech": "動詞",
-    "meaning": "給予、送給",
-    "level": "N4",
-    "example": "友達にプレゼントをあげます。",
-    "exampleMeaning": "送禮物給朋友。"
   },
   {
     "id": "n4_0463",
@@ -4970,17 +4519,6 @@
     "level": "N4",
     "example": "駅の近くで静かで安いアパートを見つけた。",
     "exampleMeaning": "在車站附近找到了一間安靜又便宜的公寓。"
-  },
-  {
-    "id": "n4_0473",
-    "word": "高校生",
-    "reading": "こうこうせい",
-    "romaji": "koukousei",
-    "partOfSpeech": "名詞",
-    "meaning": "學生",
-    "level": "N4",
-    "example": "夕方になると、駅の近くのカフェは高校生で賑わう。",
-    "exampleMeaning": "到了傍晚，車站附近的咖啡廳總是擠滿了高中生。"
   },
   {
     "id": "n4_0474",
@@ -5236,17 +4774,6 @@
     "exampleMeaning": "會場很大，花了不少時間找座位。"
   },
   {
-    "id": "n4_0498",
-    "word": "笑う",
-    "reading": "わらう",
-    "romaji": "warau",
-    "partOfSpeech": "動詞",
-    "meaning": "微笑",
-    "level": "N4",
-    "example": "彼女の面白い話を聞いて、思わず笑ってしまった。",
-    "exampleMeaning": "聽了她講的好笑故事，忍不住噗哧笑了出來。"
-  },
-  {
     "id": "n4_0499",
     "word": "運ぶ",
     "reading": "はこぶ",
@@ -5368,17 +4895,6 @@
     "exampleMeaning": "努力得到了認可並受到老師的誇獎，感到很高興。"
   },
   {
-    "id": "n4_0510",
-    "word": "空く",
-    "reading": "すく",
-    "romaji": "suku",
-    "partOfSpeech": "動詞",
-    "meaning": "空、肚子餓",
-    "level": "N4",
-    "example": "お腹がすきました。",
-    "exampleMeaning": "肚子餓了。"
-  },
-  {
     "id": "n4_0511",
     "word": "あ",
     "reading": "あ",
@@ -5432,17 +4948,6 @@
     "level": "N4",
     "example": "試合には負けましたが、最後まで全力で頑張った。",
     "exampleMeaning": "雖然比賽輸了，但堅持全力奮戰到了最後。"
-  },
-  {
-    "id": "n4_0516",
-    "word": "値段",
-    "reading": "ねだん",
-    "romaji": "nedan",
-    "partOfSpeech": "名詞",
-    "meaning": "價格",
-    "level": "N4",
-    "example": "このジャケット、デザインはいいけど値段が高すぎるよ。",
-    "exampleMeaning": "這件夾克設計雖好，但價格也太貴了吧。"
   },
   {
     "id": "n4_0517",
@@ -5654,17 +5159,6 @@
     "exampleMeaning": "遇到困難時前輩總是會聽我傾訴並給我建議。"
   },
   {
-    "id": "n4_0537",
-    "word": "約束",
-    "reading": "やくそく",
-    "romaji": "yakusoku",
-    "partOfSpeech": "名詞",
-    "meaning": "約定、約會、承諾",
-    "level": "N4",
-    "example": "友達と週末に映画を見に行く約束をしたので、とても楽しみです。",
-    "exampleMeaning": "我和朋友約好週末一起去看電影，因此非常期待。"
-  },
-  {
     "id": "n4_0538",
     "word": "世話",
     "reading": "せわ",
@@ -5698,17 +5192,6 @@
     "exampleMeaning": "房間深處放著一張大桌子。"
   },
   {
-    "id": "n4_0543",
-    "word": "文化",
-    "reading": "ぶんか",
-    "romaji": "bunka",
-    "partOfSpeech": "名詞",
-    "meaning": "文化",
-    "level": "N4",
-    "example": "日本のお茶や着物などの伝統的な文化にとても興味があります。",
-    "exampleMeaning": "我對日本茶道與和服等傳統文化非常感興趣。"
-  },
-  {
     "id": "n4_0544",
     "word": "支払い",
     "reading": "しはらい",
@@ -5718,17 +5201,6 @@
     "level": "N4",
     "example": "クレジットカードでの支払いができるかどうか確認してください。",
     "exampleMeaning": "請確認是否可以使用信用卡付款。"
-  },
-  {
-    "id": "n4_0545",
-    "word": "習慣",
-    "reading": "しゅうかん",
-    "romaji": "shuukan",
-    "partOfSpeech": "名詞",
-    "meaning": "習慣、習俗",
-    "level": "N4",
-    "example": "朝起きてすぐにコップ一杯の白湯を飲むのが健康のための習慣です。",
-    "exampleMeaning": "早上起床立刻喝一杯溫開水是我維持健康的習慣。"
   },
   {
     "id": "n4_0546",
@@ -5918,17 +5390,6 @@
     "exampleMeaning": "照著老師說的練習後變得熟練了。"
   },
   {
-    "id": "n4_0565",
-    "word": "眠い",
-    "reading": "ねむい",
-    "romaji": "nemui",
-    "partOfSpeech": "形容詞",
-    "meaning": "想睡的、睏倦的",
-    "level": "N4",
-    "example": "昨夜は遅くまで試験勉強をしていたので、今朝はとても眠いです。",
-    "exampleMeaning": "昨晚為了準備考試讀書讀到很晚，所以今天早上非常想睡。"
-  },
-  {
     "id": "n4_0566",
     "word": "濡れる",
     "reading": "ぬれる",
@@ -6004,17 +5465,6 @@
     "level": "N4",
     "example": "料理の仕方を教えてください。",
     "exampleMeaning": "請教我做料理的方法。"
-  },
-  {
-    "id": "n4_0574",
-    "word": "首",
-    "reading": "くび",
-    "romaji": "kubi",
-    "partOfSpeech": "名詞",
-    "meaning": "脖子、頸部",
-    "level": "N4",
-    "example": "冬の寒い日は首にマフラーを巻いて暖かくして外出します。",
-    "exampleMeaning": "冬天的寒冷日子裡，我會在脖子上圍上圍巾保暖後再出門。"
   },
   {
     "id": "n4_0575",
@@ -6193,17 +5643,6 @@
     "exampleMeaning": "絕對不可以忽視警告。"
   },
   {
-    "id": "n4_0591",
-    "word": "優しい",
-    "reading": "やさしい",
-    "romaji": "yasashii",
-    "partOfSpeech": "い形容詞",
-    "meaning": "容易的、簡單",
-    "level": "N4",
-    "example": "このデザインはとても優しいと思います。",
-    "exampleMeaning": "我覺得這個設計非常容易的。"
-  },
-  {
     "id": "n4_0592",
     "word": "コンピューター",
     "reading": "コンピューター",
@@ -6259,17 +5698,6 @@
     "exampleMeaning": "為了健康，我盡量每週去游兩次泳。"
   },
   {
-    "id": "n4_0597",
-    "word": "経験",
-    "reading": "けいけんする",
-    "romaji": "keikensuru",
-    "partOfSpeech": "動詞",
-    "meaning": "經驗、經歷、體會",
-    "level": "N4",
-    "example": "若い頃に海外で生活した経験は、今でも大きな財産になっています。",
-    "exampleMeaning": "年輕時在國外生活的經驗，至今依然是我人生寶貴的財富。"
-  },
-  {
     "id": "n4_0598",
     "word": "勝つ",
     "reading": "かつ",
@@ -6314,28 +5742,6 @@
     "exampleMeaning": "電池沒電了，所以換了新的。"
   },
   {
-    "id": "n4_0602",
-    "word": "急ぐ",
-    "reading": "いそぐ",
-    "romaji": "isogu",
-    "partOfSpeech": "動詞",
-    "meaning": "急忙、趕緊、加快",
-    "level": "N4",
-    "example": "電車の時間に遅れそうなので、急いで駅へ向かった。",
-    "exampleMeaning": "因為快趕不上電車時間了，急急忙忙趕往車站。"
-  },
-  {
-    "id": "n4_0603",
-    "word": "簡単",
-    "reading": "かんたん",
-    "romaji": "kantan",
-    "partOfSpeech": "な形容詞",
-    "meaning": "簡單的、容易的",
-    "level": "N4",
-    "example": "ここはとても簡単な場所です。",
-    "exampleMeaning": "這裡是個非常簡單的的地方。"
-  },
-  {
     "id": "n4_0604",
     "word": "参る",
     "reading": "まいる",
@@ -6356,17 +5762,6 @@
     "level": "N4",
     "example": "3年勉強しましたがフランス語は全然話せません。",
     "exampleMeaning": "雖然學了3年但法語完全不會說。"
-  },
-  {
-    "id": "n4_0606",
-    "word": "特別",
-    "reading": "とくべつ",
-    "romaji": "tokubetsu",
-    "partOfSpeech": "形容詞",
-    "meaning": "特別的、格外的",
-    "level": "N4",
-    "example": "今日は私の誕生日なので、家族が特別なディナーを用意してくれました。",
-    "exampleMeaning": "因為今天是我的生日，家人為我準備了特別的豐盛晚餐。"
   },
   {
     "id": "n4_0607",
@@ -6402,17 +5797,6 @@
     "exampleMeaning": "留學時獲得的經驗，對現在的工作非常有幫助。"
   },
   {
-    "id": "n4_0610",
-    "word": "もうすぐ",
-    "reading": "もうすぐ",
-    "romaji": "mousugu",
-    "partOfSpeech": "副詞",
-    "meaning": "馬上、快要、即將",
-    "level": "N4",
-    "example": "もうすぐ待ちに待った夏休みが始まるので、今からとても楽しみです。",
-    "exampleMeaning": "期待已久的暑假馬上就要開始了，現在就非常期待。"
-  },
-  {
     "id": "n4_0611",
     "word": "真ん中",
     "reading": "まんなか",
@@ -6444,17 +5828,6 @@
     "level": "N4",
     "example": "大学院で環境について研究するつもりだ。",
     "exampleMeaning": "打算在研究所研究環境相關議題。"
-  },
-  {
-    "id": "n4_0615",
-    "word": "草",
-    "reading": "くさ",
-    "romaji": "kusa",
-    "partOfSpeech": "名詞",
-    "meaning": "草、青草",
-    "level": "N4",
-    "example": "週末に家族と一緒に庭に生えた雑草をきれいに抜きました。",
-    "exampleMeaning": "週末和家人一起把院子裡長出的雜草拔除乾淨。"
   },
   {
     "id": "n4_0616",
@@ -6721,17 +6094,6 @@
     "exampleMeaning": "這家公司在激烈的競爭中成長了。"
   },
   {
-    "id": "n4_0640",
-    "word": "会議",
-    "reading": "かいぎ",
-    "romaji": "kaigi",
-    "partOfSpeech": "名詞",
-    "meaning": "會議",
-    "level": "N4",
-    "example": "明日の午後から新しいプロジェクトの進行に関する重要な会議があります。",
-    "exampleMeaning": "明天下午開始有一場關於新專案進度的重要會議。"
-  },
-  {
     "id": "n4_0641",
     "word": "湖",
     "reading": "みずうみ",
@@ -6897,17 +6259,6 @@
     "exampleMeaning": "觀光景點偶爾會遇到扒手，請多注意隨身行李。"
   },
   {
-    "id": "n4_0656",
-    "word": "嬉しい",
-    "reading": "うれしい",
-    "romaji": "ureshii",
-    "partOfSpeech": "動詞",
-    "meaning": "快樂的",
-    "level": "N4",
-    "example": "正しい方法で嬉しいことが大切です。",
-    "exampleMeaning": "用正確的方法進行快樂的是很重要的。"
-  },
-  {
     "id": "n4_0657",
     "word": "アルコール",
     "reading": "アルコール",
@@ -6963,17 +6314,6 @@
     "exampleMeaning": "週末和朋友去旅行是目前最大的期待。"
   },
   {
-    "id": "n4_0662",
-    "word": "趣味",
-    "reading": "しゅみ",
-    "romaji": "shumi",
-    "partOfSpeech": "名詞",
-    "meaning": "興趣、嗜好",
-    "level": "N4",
-    "example": "私の趣味は旅行と写真を撮ることです。",
-    "exampleMeaning": "我的興趣是旅行與攝影拍照。"
-  },
-  {
     "id": "n4_0663",
     "word": "電報",
     "reading": "でんぽう",
@@ -6994,17 +6334,6 @@
     "level": "N4",
     "example": "家内は料理が上手なので休みの日はいつも私が皿を洗う。",
     "exampleMeaning": "內人很會做菜，所以休假日總是由我洗碗。"
-  },
-  {
-    "id": "n4_0665",
-    "word": "指",
-    "reading": "ゆび",
-    "romaji": "yubi",
-    "partOfSpeech": "名詞",
-    "meaning": "手指、腳趾",
-    "level": "N4",
-    "example": "冬の寒さで指先がかじかんで、文字を書くのが大変でした。",
-    "exampleMeaning": "冬天的寒冷讓手指尖凍得發僵，寫起字來十分費力。"
   },
   {
     "id": "n4_0666",
@@ -8459,17 +7788,6 @@
     "exampleMeaning": "向接待處的工作人員問問路吧。"
   },
   {
-    "id": "n4_0802",
-    "word": "確認",
-    "reading": "かくにん",
-    "romaji": "kakunin",
-    "partOfSpeech": "名詞",
-    "meaning": "確認",
-    "level": "N4",
-    "example": "予約を確認してください。",
-    "exampleMeaning": "請確認預約。"
-  },
-  {
     "id": "n4_0803",
     "word": "数",
     "reading": "かず",
@@ -8602,7 +7920,7 @@
     "exampleMeaning": "接下這份工作之前，最好先仔細確認條件。"
   },
   {
-    "id": "n4_0006",
+    "id": "n4_0910",
     "word": "助言",
     "reading": "じょげん",
     "romaji": "jogen",
@@ -8613,7 +7931,7 @@
     "exampleMeaning": "在為出路迷惘時，老師給了我寶貴的建議。"
   },
   {
-    "id": "n4_0007",
+    "id": "n4_0911",
     "word": "優れる",
     "reading": "すぐれる",
     "romaji": "sugureru",
@@ -8624,7 +7942,7 @@
     "exampleMeaning": "他以團隊中特別優秀的選手而為人所知。"
   },
   {
-    "id": "n4_0008",
+    "id": "n4_0912",
     "word": "スケジュール",
     "reading": "スケジュール",
     "romaji": "sukejuuru",
@@ -8635,7 +7953,7 @@
     "exampleMeaning": "確認下週的行程表之後再做回覆。"
   },
   {
-    "id": "n4_0009",
+    "id": "n4_0913",
     "word": "勧める",
     "reading": "すすめる",
     "romaji": "susumeru",
@@ -8646,7 +7964,7 @@
     "exampleMeaning": "因為容易感冒，醫生建議我要多運動。"
   },
   {
-    "id": "n4_0010",
+    "id": "n4_0914",
     "word": "スタイル",
     "reading": "スタイル",
     "romaji": "sutairu",
@@ -8657,7 +7975,7 @@
     "exampleMeaning": "她總是用自己的風格挑選服飾。"
   },
   {
-    "id": "n4_0011",
+    "id": "n4_0915",
     "word": "すっきり",
     "reading": "すっきり",
     "romaji": "sukkiri",
@@ -8668,7 +7986,7 @@
     "exampleMeaning": "把房間收拾乾淨後，連心情都變得舒暢了。"
   },
   {
-    "id": "n4_0012",
+    "id": "n4_0916",
     "word": "すでに",
     "reading": "すでに",
     "romaji": "sudeni",
@@ -8679,7 +7997,7 @@
     "exampleMeaning": "抵達的時候他已經回家了。"
   },
   {
-    "id": "n4_0014",
+    "id": "n4_0917",
     "word": "スペース",
     "reading": "スペース",
     "romaji": "supeesu",
@@ -8690,7 +8008,7 @@
     "exampleMeaning": "因為行李很多，需要再寬敞一點的空間。"
   },
   {
-    "id": "n4_0015",
+    "id": "n4_0918",
     "word": "清潔",
     "reading": "せいけつ",
     "romaji": "seiketsu",
@@ -8701,7 +8019,7 @@
     "exampleMeaning": "醫院內部必須隨時保持清潔乾淨。"
   },
   {
-    "id": "n4_0016",
+    "id": "n4_0919",
     "word": "成長",
     "reading": "せいちょう",
     "romaji": "seichou",
@@ -8712,7 +8030,7 @@
     "exampleMeaning": "這一年來孩子成長了非常多。"
   },
   {
-    "id": "n4_0017",
+    "id": "n4_0920",
     "word": "製品",
     "reading": "せいひん",
     "romaji": "seihin",
@@ -8723,7 +8041,7 @@
     "exampleMeaning": "這家公司以製造環保產品而聞名。"
   },
   {
-    "id": "n4_0018",
+    "id": "n4_0921",
     "word": "整理",
     "reading": "せいり",
     "romaji": "seiri",
@@ -8734,7 +8052,7 @@
     "exampleMeaning": "決定在搬家前把不需要的物品整理一番。"
   },
   {
-    "id": "n4_0019",
+    "id": "n4_0922",
     "word": "責任",
     "reading": "せきにん",
     "romaji": "sekinin",
@@ -8745,7 +8063,7 @@
     "exampleMeaning": "再過一個月今年就要結束了呢。"
   },
   {
-    "id": "n4_0020",
+    "id": "n4_0923",
     "word": "育つ",
     "reading": "そだつ",
     "romaji": "sodatsu",
@@ -8756,7 +8074,7 @@
     "exampleMeaning": "這個地區的孩子在自然環抱中健康成長。"
   },
   {
-    "id": "n4_0021",
+    "id": "n4_0924",
     "word": "そのうち",
     "reading": "そのうち",
     "romaji": "sonouchi",
@@ -8767,7 +8085,7 @@
     "exampleMeaning": "雖然現在很難，但我相信過陣子就會習慣的。"
   },
   {
-    "id": "n4_0022",
+    "id": "n4_0925",
     "word": "それぞれ",
     "reading": "それぞれ",
     "romaji": "sorezore",
@@ -8778,18 +8096,7 @@
     "exampleMeaning": "即使是相同的問題，每個人的想法也都不同，很有趣。"
   },
   {
-    "id": "n4_0023",
-    "word": "退屈",
-    "reading": "たいくつ",
-    "romaji": "taikutsu",
-    "partOfSpeech": "な形容詞",
-    "meaning": "無聊、厭倦",
-    "level": "N4",
-    "example": "1人でいると退屈する。",
-    "exampleMeaning": "一個人的時候會覺得很無聊。"
-  },
-  {
-    "id": "n4_0025",
+    "id": "n4_0926",
     "word": "確かに",
     "reading": "たしかに",
     "romaji": "tashikani",
@@ -8800,7 +8107,7 @@
     "exampleMeaning": "這家店確實便宜，但我覺得味道普通。"
   },
   {
-    "id": "n4_0026",
+    "id": "n4_0927",
     "word": "助かる",
     "reading": "たすかる",
     "romaji": "tasukaru",
@@ -8822,7 +8129,7 @@
     "exampleMeaning": "她長期以來一直持續與疾病搏鬥。"
   },
   {
-    "id": "n4_0028",
+    "id": "n4_0928",
     "word": "叩く",
     "reading": "たたく",
     "romaji": "tataku",
@@ -8833,7 +8140,7 @@
     "exampleMeaning": "有人在敲門，我去看看。"
   },
   {
-    "id": "n4_0029",
+    "id": "n4_0929",
     "word": "例える",
     "reading": "たとえる",
     "romaji": "tatoeru",
@@ -8855,7 +8162,7 @@
     "exampleMeaning": "週末打算和家人一起享受露營。"
   },
   {
-    "id": "n4_0031",
+    "id": "n4_0930",
     "word": "旅",
     "reading": "たび",
     "romaji": "tabi",
@@ -8866,7 +8173,7 @@
     "exampleMeaning": "打算辭掉工作後一個人踏上長途旅行。"
   },
   {
-    "id": "n4_0032",
+    "id": "n4_0931",
     "word": "たまる",
     "reading": "たまる",
     "romaji": "tamaru",
@@ -8877,7 +8184,7 @@
     "exampleMeaning": "最近太忙，髒衣服積了一大堆。"
   },
   {
-    "id": "n4_0033",
+    "id": "n4_0932",
     "word": "試す",
     "reading": "ためす",
     "romaji": "tamesu",
@@ -8910,7 +8217,7 @@
     "exampleMeaning": "這次的專案決定由我來負責。"
   },
   {
-    "id": "n4_0036",
+    "id": "n4_0933",
     "word": "大歓迎",
     "reading": "だいかんげい",
     "romaji": "daikangei",
@@ -8952,17 +8259,6 @@
     "level": "N4",
     "example": "先生に質問されて彼はしばらく黙っていました。",
     "exampleMeaning": "被老師提問後，他沉默了好一會兒。"
-  },
-  {
-    "id": "n4_0817",
-    "word": "チェック",
-    "reading": "チェック",
-    "romaji": "chekku",
-    "partOfSpeech": "名詞・動詞",
-    "meaning": "檢查、核對",
-    "level": "N4",
-    "example": "提出する前にもう一度書類をチェックしてください。",
-    "exampleMeaning": "提交前請再次檢查確認文件。"
   },
   {
     "id": "n4_0818",
@@ -9427,17 +8723,6 @@
     "exampleMeaning": "在母親生日時買了一個時尚的手提包送給她。"
   },
   {
-    "id": "n4_0861",
-    "word": "パート",
-    "reading": "パート",
-    "romaji": "paato",
-    "partOfSpeech": "名詞",
-    "meaning": "兼職、打工（兼任工作）",
-    "level": "N4",
-    "example": "子供が学校に行っている間近くのスーパーでパートをしている。",
-    "exampleMeaning": "趁孩子去上學的這段時間，在附近的超市做兼職。"
-  },
-  {
     "id": "n4_0862",
     "word": "引き出す",
     "reading": "ひきだす",
@@ -9469,17 +8754,6 @@
     "level": "N4",
     "example": "そのニュースはあっという間にインターネットで広がった。",
     "exampleMeaning": "那個消息轉眼間就在網路上傳開了。"
-  },
-  {
-    "id": "n4_0865",
-    "word": "びっくり",
-    "reading": "びっくり",
-    "romaji": "bikkuri",
-    "partOfSpeech": "副詞・動詞",
-    "meaning": "吃驚、嚇一跳",
-    "level": "N4",
-    "example": "突然名前を呼ばれてびっくりした。",
-    "exampleMeaning": "突然被叫到名字嚇了一大跳。"
   },
   {
     "id": "n4_0866",
