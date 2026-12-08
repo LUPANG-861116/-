@@ -5747,10 +5747,10 @@
     "reading": "かたい",
     "romaji": "katai",
     "partOfSpeech": "い形容詞",
-    "meaning": "難的",
+    "meaning": "堅固的、可靠的、嚴謹認真的",
     "level": "N3",
-    "example": "この問題は非常に堅いと考えられます。",
-    "exampleMeaning": "這個問題被認為非常、。"
+    "example": "彼は口が堅いので、大切な秘密も安心して話せる。",
+    "exampleMeaning": "他守口如瓶，所以重要的秘密也能放心地告訴他。"
   },
   {
     "id": "n3_0617",
@@ -10048,10 +10048,10 @@
     "reading": "もったいない",
     "romaji": "mottainai",
     "partOfSpeech": "い形容詞",
-    "meaning": "太好了，不能浪費",
+    "meaning": "可惜的、浪費的",
     "level": "N3",
-    "example": "この問題は非常にもったいないと考えられます。",
-    "exampleMeaning": "這個問題被認為非常、。"
+    "example": "まだ食べられる料理を捨ててしまうのはもったいない。",
+    "exampleMeaning": "把還能吃的料理丟掉實在太浪費了。"
   },
   {
     "id": "n3_1074",
@@ -13938,14 +13938,14 @@
   },
   {
     "id": "n3_1459",
-    "word": "違いない",
-    "reading": "ちがいない",
-    "romaji": "chigainai",
-    "partOfSpeech": "い形容詞",
-    "meaning": "無疑",
+    "word": "～に違いない",
+    "reading": "にちがいない",
+    "romaji": "nichigainai",
+    "partOfSpeech": "句型片語",
+    "meaning": "肯定…、一定…（確信推測）",
     "level": "N3",
-    "example": "この問題は非常に違いないと考えられます。",
-    "exampleMeaning": "這個問題被認為非常、   、。"
+    "example": "電気がついているから、彼はもう家に帰っているに違いない。",
+    "exampleMeaning": "因為電燈亮著，他肯定已經回到家了。"
   },
   {
     "id": "n3_1460",
