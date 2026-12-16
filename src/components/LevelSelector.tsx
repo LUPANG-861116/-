@@ -100,7 +100,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
             <span className="text-2xl sm:text-3xl font-black text-amber-300">
               {scheduleInfo.daysLeft}
             </span>
-            <span className="text-[10px] text-white/70 block">天 (衝刺至 6/27)</span>
+            <span className="text-[10px] text-white/70 block">天</span>
           </div>
 
           <div className="space-y-0.5">
@@ -123,7 +123,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
         {/* Preserved Mastered Progress Bar (N5 ~ N3) */}
         <div className="bg-black/15 backdrop-blur-md rounded-2xl px-3.5 py-2.5 space-y-1.5">
           <div className="flex items-center justify-between text-[11px] font-bold">
-            <span className="text-white/90">已學會單字（保留原 N5・N4 進度）</span>
+            <span className="text-white/90">已學會單字</span>
             <span className="text-amber-200">
               {scheduleInfo.masteredWords} / {scheduleInfo.totalWords} 字 ({masteredPercent}%)
             </span>

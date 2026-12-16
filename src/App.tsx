@@ -273,7 +273,7 @@ export function App() {
                     )
                   ) : n5n3Unmastered > 0 ? (
                     <div className="inline-block px-3 py-1.5 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-bold text-xs rounded-xl">
-                      N5~N3 剩餘 {n5n3Unmastered} 個未熟單字待精熟（已學會 {n5n3Mastered} 字）
+                      N5~N3 剩餘 {n5n3Unmastered} 字（已學會 {n5n3Mastered} 字）
                     </div>
                   ) : (
                     <div className="inline-block px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-bold text-xs rounded-xl">

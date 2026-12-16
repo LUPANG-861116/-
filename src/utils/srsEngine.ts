@@ -98,35 +98,36 @@ export const updateWordSRS = (wordId: string, grade: RatingGrade): WordSRSData =
     isTrouble = true; // 仍然感覺困難，保留在特訓專區
     state = 'learning';
   } else if (grade === 'good') {
-    // 會 / 正常：標準間隔遞增，從特訓專區畢業移除
+    // 會 / 正常：連續答對 3 次即成為已掌握 (1d -> 4d -> 10d+ mastered)
     correctCount += 1;
     isTrouble = false; // 答對畢業，移出特訓專區
     if (reps === 0) {
       interval = 1;
       state = 'learning';
     } else if (reps === 1) {
-      interval = 3;
-      state = 'review';
-    } else if (reps === 2) {
-      interval = 7;
+      interval = 4;
       state = 'review';
     } else {
-      interval = Math.round(interval * easeFactor);
-      state = reps >= 4 ? 'mastered' : 'review';
+      interval = Math.max(10, Math.round((interval || 4) * easeFactor));
+      state = 'mastered';
     }
     reps += 1;
   } else if (grade === 'easy') {
-    // 超簡單：跳躍式拉長間隔，從特訓專區畢業移除
+    // 已掌握：按完立即標記為已掌握，且下次複習間隔直接跳 2 個級距（時間到仍會再出現複習）
     correctCount += 1;
     isTrouble = false; // 答對畢業，移出特訓專區
     easeFactor = Math.min(3.0, easeFactor + 0.15);
     if (reps === 0) {
-      interval = 4;
+      interval = 10;
+      reps = 3;
+    } else if (reps === 1) {
+      interval = 25;
+      reps = 4;
     } else {
-      interval = Math.round(interval * easeFactor * 1.3) + 2;
+      interval = Math.round(Math.max(10, interval) * easeFactor * 2);
+      reps += 2;
     }
-    reps += 2;
-    state = reps >= 3 ? 'mastered' : 'review';
+    state = 'mastered';
   }
 
   const nextReviewDate = interval === 0 ? today : addDays(today, interval);
@@ -421,19 +422,16 @@ export const predictNextInterval = (
     const reps = srsData.reps || 0;
     let nextDays = 1;
     if (reps === 0) nextDays = 1;
-    else if (reps === 1) nextDays = 3;
-    else if (reps === 2) nextDays = 7;
-    else if (reps === 3) nextDays = 14;
-    else nextDays = Math.round((srsData.interval || 14) * (srsData.easeFactor || 2.5));
+    else if (reps === 1) nextDays = 4;
+    else nextDays = Math.max(10, Math.round((srsData.interval || 4) * (srsData.easeFactor || 2.5)));
     return { days: nextDays, tag: `${nextDays}d` };
   } else if (grade === 'easy') {
     const reps = srsData.reps || 0;
-    let nextDays = 4;
-    if (reps === 0) nextDays = 4;
-    else if (reps === 1) nextDays = 7;
-    else if (reps === 2) nextDays = 15;
+    let nextDays = 10;
+    if (reps === 0) nextDays = 10;
+    else if (reps === 1) nextDays = 25;
     else {
-      nextDays = Math.round(((srsData.interval || 2) * (srsData.easeFactor || 2.5) * 1.3) + 2);
+      nextDays = Math.round(Math.max(10, srsData.interval || 10) * Math.min(3.0, (srsData.easeFactor || 2.5) + 0.15) * 2);
     }
     return { days: nextDays, tag: `${nextDays}d` };
   }
