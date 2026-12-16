@@ -15,12 +15,14 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
   const [selectedPOS, setSelectedPOS] = useState<string>('ALL');
   const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
   const [activeWord, setActiveWord] = useState<VocabWord | null>(null);
+  const [displayLimit, setDisplayLimit] = useState<number>(60);
 
   const srsDataMap = useMemo(() => getAllSRSData(), []);
 
   // Filter words (with custom user overrides applied)
   const filteredWords = useMemo(() => {
-    return allWords.map(w => getAppliedWord(w)).filter(word => {
+    const term = searchTerm.trim().toLowerCase();
+    return allWords.filter(word => {
       // Level filter (支援單級別與 N5~N3 等範圍篩選)
       if (selectedLevel === 'N5_N4' && !['N5', 'N4'].includes(word.level)) return false;
       else if (selectedLevel === 'N5_N3' && !['N5', 'N4', 'N3'].includes(word.level)) return false;
@@ -38,8 +40,7 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
       if (selectedStatus === 'new' && srs && srs.reps > 0) return false;
 
       // Search term
-      if (searchTerm.trim()) {
-        const term = searchTerm.toLowerCase();
+      if (term) {
         return (
           word.word.toLowerCase().includes(term) ||
           word.reading.toLowerCase().includes(term) ||
@@ -51,6 +52,10 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
       return true;
     });
   }, [selectedLevel, selectedPOS, selectedStatus, searchTerm, srsDataMap]);
+
+  const visibleWords = useMemo(() => {
+    return filteredWords.slice(0, displayLimit).map(w => getAppliedWord(w));
+  }, [filteredWords, displayLimit]);
 
   // Unique parts of speech for filter dropdown
   const allPOS = ['ALL', '動詞', 'い形容詞', 'な形容詞', '名詞', '副詞', '句型片語', '連接詞'];
@@ -138,7 +143,7 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
 
       {/* Words List View */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-        {filteredWords.map((word) => {
+        {visibleWords.map((word) => {
           const srs = srsDataMap[word.id];
           const isMastered = srs?.state === 'mastered';
           const isWrong = (srs?.wrongCount || 0) > 0;
@@ -193,6 +198,17 @@ export const WordList: React.FC<WordListProps> = ({ initialLevel = 'ALL' }) => {
           );
         })}
       </div>
+
+      {filteredWords.length > displayLimit && (
+        <div className="pt-2 text-center">
+          <button
+            onClick={() => setDisplayLimit(prev => prev + 60)}
+            className="px-6 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-rose-400 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-2xl shadow-xs transition-all cursor-pointer active:scale-95"
+          >
+            顯示更多（已顯示 {visibleWords.length} / {filteredWords.length} 字）
+          </button>
+        </div>
+      )}
 
       {filteredWords.length === 0 && (
         <div className="text-center py-12 text-slate-400 text-sm">

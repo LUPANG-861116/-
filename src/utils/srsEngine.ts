@@ -3,6 +3,11 @@ import type { WordSRSData, VocabWord, MasteryState, RatingGrade, UserStats, Cust
 const STORAGE_KEY = 'nihongo_srs_records_v2';
 const STATS_KEY = 'nihongo_srs_user_stats_v2';
 
+// In-memory caches to avoid repeated synchronous JSON.parse(localStorage) on 9,700+ words
+let srsCache: Record<string, WordSRSData> | null = null;
+let favoritesCache: string[] | null = null;
+let customOverridesCache: Record<string, CustomWordOverride> | null = null;
+
 export const getTodayString = (): string => {
   const d = new Date();
   const year = d.getFullYear();
@@ -21,17 +26,20 @@ export const addDays = (dateStr: string, days: number): string => {
 };
 
 export const getAllSRSData = (): Record<string, WordSRSData> => {
+  if (srsCache !== null) return srsCache;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return {};
-    return JSON.parse(raw);
+    srsCache = raw ? JSON.parse(raw) : {};
+    return srsCache!;
   } catch (e) {
     console.error('Failed to load SRS data from localStorage', e);
-    return {};
+    srsCache = {};
+    return srsCache;
   }
 };
 
 export const saveAllSRSData = (data: Record<string, WordSRSData>): void => {
+  srsCache = data;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (e) {
@@ -274,12 +282,15 @@ export const getHardWords = (words: VocabWord[]): VocabWord[] => {
 const CUSTOM_OVERRIDES_KEY = 'nihongo_custom_word_overrides_v1';
 
 export const getCustomWordOverrides = (): Record<string, CustomWordOverride> => {
+  if (customOverridesCache !== null) return customOverridesCache;
   try {
     const raw = localStorage.getItem(CUSTOM_OVERRIDES_KEY);
-    return raw ? JSON.parse(raw) : {};
+    customOverridesCache = raw ? JSON.parse(raw) : {};
+    return customOverridesCache!;
   } catch (e) {
     console.error('Failed to load custom word overrides', e);
-    return {};
+    customOverridesCache = {};
+    return customOverridesCache;
   }
 };
 
@@ -288,13 +299,14 @@ export const saveCustomWordOverride = (
   override: Partial<CustomWordOverride>
 ): void => {
   try {
-    const all = getCustomWordOverrides();
+    const all = { ...getCustomWordOverrides() };
     const existing = all[wordId] || {};
     all[wordId] = {
       ...existing,
       ...override,
       updatedAt: new Date().toISOString()
     };
+    customOverridesCache = all;
     localStorage.setItem(CUSTOM_OVERRIDES_KEY, JSON.stringify(all));
   } catch (e) {
     console.error('Failed to save custom word override', e);
@@ -303,9 +315,10 @@ export const saveCustomWordOverride = (
 
 export const removeCustomWordOverride = (wordId: string): void => {
   try {
-    const all = getCustomWordOverrides();
+    const all = { ...getCustomWordOverrides() };
     if (all[wordId]) {
       delete all[wordId];
+      customOverridesCache = all;
       localStorage.setItem(CUSTOM_OVERRIDES_KEY, JSON.stringify(all));
     }
   } catch (e) {
@@ -358,9 +371,11 @@ export const importDataJSON = (jsonStr: string): boolean => {
       localStorage.setItem(STATS_KEY, JSON.stringify(parsed.stats));
     }
     if (parsed.favorites && Array.isArray(parsed.favorites)) {
+      favoritesCache = parsed.favorites;
       localStorage.setItem(FAVORITES_KEY, JSON.stringify(parsed.favorites));
     }
     if (parsed.customOverrides && typeof parsed.customOverrides === 'object') {
+      customOverridesCache = parsed.customOverrides;
       localStorage.setItem(CUSTOM_OVERRIDES_KEY, JSON.stringify(parsed.customOverrides));
     }
     return true;
@@ -374,6 +389,9 @@ export const importDataJSON = (jsonStr: string): boolean => {
  * 徹底重設所有使用者資料 (包含 SRS 紀錄、統計、收藏星星、閱讀進度、自訂單字釋義)
  */
 export const resetAllUserData = (): void => {
+  srsCache = {};
+  favoritesCache = [];
+  customOverridesCache = {};
   try {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(STATS_KEY);
@@ -425,12 +443,15 @@ export const predictNextInterval = (
 const FAVORITES_KEY = 'nihongo_favorites_v1';
 
 export const getFavorites = (): string[] => {
+  if (favoritesCache !== null) return favoritesCache;
   try {
     const raw = localStorage.getItem(FAVORITES_KEY);
-    return raw ? JSON.parse(raw) : [];
+    favoritesCache = raw ? JSON.parse(raw) : [];
+    return favoritesCache!;
   } catch (e) {
     console.error(e);
-    return [];
+    favoritesCache = [];
+    return favoritesCache;
   }
 };
 
@@ -450,6 +471,7 @@ export const toggleFavorite = (wordId: string): boolean => {
     updated = [...favs, wordId];
     isFav = true;
   }
+  favoritesCache = updated;
   localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
   return isFav;
 };
