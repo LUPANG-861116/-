@@ -182,8 +182,11 @@ export const Flashcard: React.FC<FlashcardProps> = ({
           onRate('again');
         } else if (e.key === '2') {
           e.preventDefault();
-          onRate('good');
+          onRate('hard');
         } else if (e.key === '3') {
+          e.preventDefault();
+          onRate('good');
+        } else if (e.key === '4') {
           e.preventDefault();
           onRate('easy');
         }
@@ -500,18 +503,18 @@ export const Flashcard: React.FC<FlashcardProps> = ({
         )}
       </div>
 
-      {/* BOTTOM ACTION BUTTONS: 不會 ❌ / 會 ✅ / 已掌握 ⭐ */}
+      {/* BOTTOM ACTION BUTTONS: 不會 ❌ / 會(不看漢字不會) 🤔 / 會 ✅ / 已掌握 ⭐ */}
       <div className="pt-2 space-y-3">
         {!showProMode ? (
-          /* Default Mode: 3 Buttons (不會 / 會 / 已掌握) with Compact Interval Badges */
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          /* Default Mode: 4 Buttons (不會 / 會(不看漢字不會) / 會 / 已掌握) with Compact Interval Badges */
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {/* 不會 (Again) */}
             <button
               onClick={() => onRate('again')}
-              className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 py-3 sm:py-4 px-2.5 sm:px-4 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/40 text-rose-600 dark:text-rose-300 border-2 border-rose-200 dark:border-rose-900 rounded-2xl font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
+              className="flex flex-col items-center justify-center gap-1 py-3 px-2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/40 text-rose-600 dark:text-rose-300 border-2 border-rose-200 dark:border-rose-900 rounded-2xl font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
             >
-              <div className="flex items-center gap-1.5 text-sm sm:text-base">
-                <X className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
+              <div className="flex items-center gap-1 text-sm">
+                <X className="w-4 h-4 stroke-[2.5]" />
                 <span>不會</span>
               </div>
               <span className="px-1.5 py-0.5 bg-rose-200/80 dark:bg-rose-900/70 text-rose-800 dark:text-rose-200 rounded-lg text-[11px] font-mono font-bold">
@@ -519,13 +522,28 @@ export const Flashcard: React.FC<FlashcardProps> = ({
               </span>
             </button>
 
+            {/* 會 / 不看漢字不會 (Hard - 天數為會的 1/2) */}
+            <button
+              onClick={() => onRate('hard')}
+              className="flex flex-col items-center justify-center gap-1 py-3 px-2 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-2 border-amber-300 dark:border-amber-800 rounded-2xl font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
+              title="看漢字才猜得出意思或唸不出來（間隔為「會」的一半）"
+            >
+              <div className="text-xs sm:text-sm leading-tight text-center">
+                <div>會</div>
+                <div className="text-[10px] font-semibold opacity-90">不看漢字不會</div>
+              </div>
+              <span className="px-1.5 py-0.5 bg-amber-200/80 dark:bg-amber-900/70 text-amber-900 dark:text-amber-200 rounded-lg text-[11px] font-mono font-bold">
+                {hardPrediction.tag}
+              </span>
+            </button>
+
             {/* 會 (Good) */}
             <button
               onClick={() => onRate('good')}
-              className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 py-3 sm:py-4 px-2.5 sm:px-4 bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-600 rounded-2xl font-bold shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+              className="flex flex-col items-center justify-center gap-1 py-3 px-2 bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-600 rounded-2xl font-bold shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
             >
-              <div className="flex items-center gap-1.5 text-sm sm:text-base">
-                <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
+              <div className="flex items-center gap-1 text-sm">
+                <Check className="w-4 h-4 stroke-[2.5]" />
                 <span>會</span>
               </div>
               <span className="px-1.5 py-0.5 bg-emerald-700/80 text-white rounded-lg text-[11px] font-mono font-bold">
@@ -536,10 +554,10 @@ export const Flashcard: React.FC<FlashcardProps> = ({
             {/* 已掌握 (Easy - 立即已掌握並跳 2 級距複習) */}
             <button
               onClick={() => onRate('easy')}
-              className="flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-1 py-3 sm:py-4 px-2.5 sm:px-4 bg-blue-500 hover:bg-blue-600 text-white border-2 border-blue-600 rounded-2xl font-bold shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+              className="flex flex-col items-center justify-center gap-1 py-3 px-2 bg-blue-500 hover:bg-blue-600 text-white border-2 border-blue-600 rounded-2xl font-bold shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
               title="直接標記為已掌握，並跳 2 個複習間隔後再出現"
             >
-              <div className="flex items-center gap-1 text-sm sm:text-base whitespace-nowrap">
+              <div className="flex items-center gap-1 text-sm whitespace-nowrap">
                 <Sparkles className="w-4 h-4 shrink-0" />
                 <span>已掌握</span>
               </div>
@@ -596,13 +614,13 @@ export const Flashcard: React.FC<FlashcardProps> = ({
         {/* Toggle Pro / Simple mode & Keyboard tips */}
         <div className="flex items-center justify-between text-[11px] text-slate-400 px-1 pt-1">
           <span className="hidden sm:inline">
-            快捷鍵: 空白鍵(翻牌) • 1(不會) • 2(會) • 3(已掌握) • S(收藏) • R(發音)
+            快捷鍵: 空白鍵(翻牌) • 1(不會) • 2(不看漢字不會) • 3(會) • 4(已掌握) • S(收藏) • R(發音)
           </span>
           <button
             onClick={() => setShowProMode(prev => !prev)}
             className="text-slate-500 hover:text-rose-500 underline ml-auto transition-colors cursor-pointer"
           >
-            {showProMode ? '切換為簡易三選一模式' : '切換為 4 級專業評分模式'}
+            {showProMode ? '切換為標準四選一模式' : '切換為進階評分模式'}
           </button>
         </div>
       </div>

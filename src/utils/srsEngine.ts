@@ -65,8 +65,17 @@ export const getSRSDataForWord = (wordId: string): WordSRSData => {
 };
 
 /**
+ * 計算「會 (good)」的下次複習天數
+ */
+const computeGoodInterval = (reps: number, interval: number, easeFactor: number): number => {
+  if (reps === 0) return 1;
+  if (reps === 1) return 4;
+  return Math.max(10, Math.round((interval || 4) * (easeFactor || 2.5)));
+};
+
+/**
  * 處理單字複習反饋 (SM-2 演算法精簡版)
- * grade: 'again' (不會 / 忘記) | 'hard' (有點難) | 'good' (會 / 記住了) | 'easy' (太簡單)
+ * grade: 'again' (不會) | 'hard' (會 / 不看漢字不會) | 'good' (會) | 'easy' (已掌握)
  */
 export const updateWordSRS = (wordId: string, grade: RatingGrade): WordSRSData => {
   const current = getSRSDataForWord(wordId);
@@ -90,27 +99,20 @@ export const updateWordSRS = (wordId: string, grade: RatingGrade): WordSRSData =
     isTrouble = true; // 進入特訓專區
     state = 'learning';
   } else if (grade === 'hard') {
-    // 猶豫 / 有點難：間隔 1 天
-    reps = Math.max(1, reps);
-    interval = 1;
+    // 會（但不看漢字不會）：間隔為「會」的一半（最低 1 天），不直接畢業為已掌握
+    const goodDays = computeGoodInterval(reps, interval, easeFactor);
+    interval = Math.max(1, Math.round(goodDays / 2));
     easeFactor = Math.max(1.3, easeFactor - 0.15);
     correctCount += 1;
-    isTrouble = true; // 仍然感覺困難，保留在特訓專區
-    state = 'learning';
+    reps = Math.min(2, reps + 1);
+    isTrouble = false;
+    state = reps >= 2 ? 'review' : 'learning';
   } else if (grade === 'good') {
     // 會 / 正常：連續答對 3 次即成為已掌握 (1d -> 4d -> 10d+ mastered)
     correctCount += 1;
     isTrouble = false; // 答對畢業，移出特訓專區
-    if (reps === 0) {
-      interval = 1;
-      state = 'learning';
-    } else if (reps === 1) {
-      interval = 4;
-      state = 'review';
-    } else {
-      interval = Math.max(10, Math.round((interval || 4) * easeFactor));
-      state = 'mastered';
-    }
+    interval = computeGoodInterval(reps, interval, easeFactor);
+    state = reps === 0 ? 'learning' : reps === 1 ? 'review' : 'mastered';
     reps += 1;
   } else if (grade === 'easy') {
     // 已掌握：按完立即標記為已掌握，且下次複習間隔直接跳 2 個級距（時間到仍會再出現複習）
@@ -417,13 +419,11 @@ export const predictNextInterval = (
   if (grade === 'again') {
     return { days: 0, tag: '<1d' };
   } else if (grade === 'hard') {
-    return { days: 1, tag: '1d' };
+    const goodDays = computeGoodInterval(srsData.reps || 0, srsData.interval || 0, srsData.easeFactor || 2.5);
+    const nextDays = Math.max(1, Math.round(goodDays / 2));
+    return { days: nextDays, tag: `${nextDays}d` };
   } else if (grade === 'good') {
-    const reps = srsData.reps || 0;
-    let nextDays = 1;
-    if (reps === 0) nextDays = 1;
-    else if (reps === 1) nextDays = 4;
-    else nextDays = Math.max(10, Math.round((srsData.interval || 4) * (srsData.easeFactor || 2.5)));
+    const nextDays = computeGoodInterval(srsData.reps || 0, srsData.interval || 0, srsData.easeFactor || 2.5);
     return { days: nextDays, tag: `${nextDays}d` };
   } else if (grade === 'easy') {
     const reps = srsData.reps || 0;
