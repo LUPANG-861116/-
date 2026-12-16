@@ -75,7 +75,7 @@ const computeGoodInterval = (reps: number, interval: number, easeFactor: number)
 
 /**
  * 處理單字複習反饋 (SM-2 演算法精簡版)
- * grade: 'again' (不會) | 'hard' (會 / 不看漢字不會) | 'good' (會) | 'easy' (已掌握)
+ * grade: 'again' (不會) | 'hard' (會，但不會念) | 'good' (會) | 'easy' (已掌握)
  */
 export const updateWordSRS = (wordId: string, grade: RatingGrade): WordSRSData => {
   const current = getSRSDataForWord(wordId);

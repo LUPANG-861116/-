@@ -502,34 +502,31 @@ export const Flashcard: React.FC<FlashcardProps> = ({
         )}
       </div>
 
-      {/* BOTTOM ACTION BUTTONS (Compact single-screen layout) */}
+      {/* BOTTOM ACTION BUTTONS (Wider 2x2 single-line layout) */}
       <div className="pt-0.5 space-y-1.5">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {/* 不會 (Again) */}
           <button
             onClick={() => onRate('again')}
-            className="flex items-center justify-between gap-1.5 py-2 px-2.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/40 text-rose-600 dark:text-rose-300 border-2 border-rose-200 dark:border-rose-900 rounded-xl font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
+            className="flex items-center justify-between gap-2 py-2.5 px-3.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/40 text-rose-600 dark:text-rose-300 border-2 border-rose-200 dark:border-rose-900 rounded-xl font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-1 text-xs sm:text-sm">
-              <X className="w-3.5 h-3.5 stroke-[2.5]" />
+            <div className="flex items-center gap-1.5 text-sm">
+              <X className="w-4 h-4 stroke-[2.5] shrink-0" />
               <span>不會</span>
             </div>
-            <span className="px-1.5 py-0.5 bg-rose-200/80 dark:bg-rose-900/70 text-rose-800 dark:text-rose-200 rounded-md text-[10px] font-mono font-bold">
+            <span className="px-2 py-0.5 bg-rose-200/80 dark:bg-rose-900/70 text-rose-800 dark:text-rose-200 rounded-md text-[11px] font-mono font-bold shrink-0">
               {againPrediction.tag}
             </span>
           </button>
 
-          {/* 會 / 不看漢字不會 (Hard - 天數為會的 1/2) */}
+          {/* 會，但不會念 (Hard - 天數為會的 1/2) */}
           <button
             onClick={() => onRate('hard')}
-            className="flex items-center justify-between gap-1 py-2 px-2 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-2 border-amber-300 dark:border-amber-800 rounded-xl font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
-            title="看漢字才猜得出意思或唸不出來（間隔為「會」的一半）"
+            className="flex items-center justify-between gap-2 py-2.5 px-3.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 border-2 border-amber-300 dark:border-amber-800 rounded-xl font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
+            title="知道意思但不會唸（間隔為「會」的一半）"
           >
-            <div className="text-left leading-tight">
-              <div className="text-xs">會</div>
-              <div className="text-[9px] font-semibold opacity-90 whitespace-nowrap">不看漢字不會</div>
-            </div>
-            <span className="px-1.5 py-0.5 bg-amber-200/80 dark:bg-amber-900/70 text-amber-900 dark:text-amber-200 rounded-md text-[10px] font-mono font-bold shrink-0">
+            <span className="text-xs sm:text-sm truncate">會，但不會念</span>
+            <span className="px-2 py-0.5 bg-amber-200/80 dark:bg-amber-900/70 text-amber-900 dark:text-amber-200 rounded-md text-[11px] font-mono font-bold shrink-0">
               {hardPrediction.tag}
             </span>
           </button>
@@ -537,13 +534,13 @@ export const Flashcard: React.FC<FlashcardProps> = ({
           {/* 會 (Good) */}
           <button
             onClick={() => onRate('good')}
-            className="flex items-center justify-between gap-1.5 py-2 px-2.5 bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-600 rounded-xl font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+            className="flex items-center justify-between gap-2 py-2.5 px-3.5 bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-600 rounded-xl font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-1 text-xs sm:text-sm">
-              <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+            <div className="flex items-center gap-1.5 text-sm">
+              <Check className="w-4 h-4 stroke-[2.5] shrink-0" />
               <span>會</span>
             </div>
-            <span className="px-1.5 py-0.5 bg-emerald-700/80 text-white rounded-md text-[10px] font-mono font-bold">
+            <span className="px-2 py-0.5 bg-emerald-700/80 text-white rounded-md text-[11px] font-mono font-bold shrink-0">
               {goodPrediction.tag}
             </span>
           </button>
@@ -551,14 +548,14 @@ export const Flashcard: React.FC<FlashcardProps> = ({
           {/* 已掌握 (Easy - 立即已掌握並跳 2 級距複習) */}
           <button
             onClick={() => onRate('easy')}
-            className="flex items-center justify-between gap-1 py-2 px-2 bg-blue-500 hover:bg-blue-600 text-white border-2 border-blue-600 rounded-xl font-bold shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
+            className="flex items-center justify-between gap-2 py-2.5 px-3.5 bg-blue-500 hover:bg-blue-600 text-white border-2 border-blue-600 rounded-xl font-bold shadow-sm shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
             title="直接標記為已掌握，並跳 2 個複習間隔後再出現"
           >
-            <div className="flex items-center gap-1 text-xs sm:text-sm whitespace-nowrap">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <div className="flex items-center gap-1.5 text-sm whitespace-nowrap">
+              <Sparkles className="w-4 h-4 shrink-0" />
               <span>已掌握</span>
             </div>
-            <span className="px-1.5 py-0.5 bg-blue-700/80 text-white rounded-md text-[10px] font-mono font-bold">
+            <span className="px-2 py-0.5 bg-blue-700/80 text-white rounded-md text-[11px] font-mono font-bold shrink-0">
               {easyPrediction.tag}
             </span>
           </button>
@@ -566,7 +563,7 @@ export const Flashcard: React.FC<FlashcardProps> = ({
 
         {/* Keyboard tips */}
         <div className="hidden sm:block text-center text-[10px] text-slate-400">
-          快捷鍵: 空白鍵(翻牌) • 1(不會) • 2(不看漢字不會) • 3(會) • 4(已掌握) • S(收藏) • R(發音)
+          快捷鍵: 空白鍵(翻牌) • 1(不會) • 2(會，但不會念) • 3(會) • 4(已掌握) • S(收藏) • R(發音)
         </div>
       </div>
     </div>
